@@ -123,8 +123,8 @@ const GLASS_CARDS = [
   },
 ];
 
-/* Interactive green dot field (12 cols x 8 rows = 96 nodes) */
-const DOT_INDICES = Array.from({ length: 96 }, (_, i) => i);
+/* Compact interactive green dot field (16 cols x 10 rows = 160 nodes) */
+const DOT_INDICES = Array.from({ length: 160 }, (_, i) => i);
 
 function FloatingCube3D({
   hovered,
@@ -210,13 +210,13 @@ export function IntroBackground({
 
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-      {/* Interactive Green Dots Background Grid */}
-      <div className="pointer-events-auto absolute inset-x-4 top-20 bottom-10 z-0 grid grid-cols-8 grid-rows-[repeat(12,minmax(0,1fr))] place-items-center sm:grid-cols-12 sm:grid-rows-[repeat(8,minmax(0,1fr))]">
+      {/* Compact Interactive Green Dots Background Grid */}
+      <div className="pointer-events-auto absolute left-1/2 top-1/2 z-0 grid h-[220px] w-[300px] -translate-x-1/2 -translate-y-1/2 grid-cols-10 grid-rows-[repeat(16,minmax(0,1fr))] place-items-center sm:h-[300px] sm:w-[540px] sm:grid-cols-[repeat(16,minmax(0,1fr))] sm:grid-rows-[repeat(10,minmax(0,1fr))]">
         {DOT_INDICES.map((idx) => {
           const isLit = hoveredDot === idx;
           const isNeighbor =
             hoveredDot !== null &&
-            (Math.abs(hoveredDot - idx) === 1 || Math.abs(hoveredDot - idx) === 12);
+            (Math.abs(hoveredDot - idx) === 1 || Math.abs(hoveredDot - idx) === 16);
           return (
             <div
               key={idx}
@@ -226,20 +226,20 @@ export function IntroBackground({
             >
               <motion.span
                 animate={{
-                  scale: isLit ? 2.6 : isNeighbor ? 1.7 : 1,
+                  scale: isLit ? 2.4 : isNeighbor ? 1.6 : 1,
                   backgroundColor: isLit
                     ? '#10B981'
                     : isNeighbor
                       ? 'rgba(16, 185, 129, 0.6)'
-                      : 'rgba(31, 94, 75, 0.22)',
+                      : 'rgba(31, 94, 75, 0.24)',
                   boxShadow: isLit
-                    ? '0 0 18px 4px rgba(16, 185, 129, 0.55)'
+                    ? '0 0 14px 3px rgba(16, 185, 129, 0.55)'
                     : isNeighbor
-                      ? '0 0 10px 2px rgba(16, 185, 129, 0.25)'
+                      ? '0 0 8px 1px rgba(16, 185, 129, 0.25)'
                       : '0 0 0 0 rgba(0, 0, 0, 0)',
                 }}
                 transition={{ type: 'spring', stiffness: 380, damping: 22 }}
-                className="block h-2 w-2 rounded-full"
+                className="block h-1.5 w-1.5 rounded-full"
               />
             </div>
           );
