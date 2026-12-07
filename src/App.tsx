@@ -9,7 +9,9 @@ import {
   Mail,
   ShieldCheck,
 } from 'lucide-react';
+import QRCode from 'qrcode';
 import { lazy, Suspense, useEffect, useState } from 'react';
+import { DigitalCardPage } from './components/DigitalCardPage';
 import { EditorialCursor } from './components/EditorialCursor';
 import { FloatingIDCard } from './components/FloatingIDCard';
 import { IntroBackground, useIntroPointer } from './components/IntroBackground';
@@ -29,26 +31,6 @@ const ResumeSection = lazy(() =>
 const HowIWorkSection = lazy(() =>
   import('./components/HowIWorkSection').then((m) => ({ default: m.HowIWorkSection })),
 );
-
-const QR_PATTERN = [
-  '11111110101111111',
-  '10000010011000001',
-  '10111010101011101',
-  '10111010011011101',
-  '10111010111011101',
-  '10000010101000001',
-  '11111110101111111',
-  '00000000110000000',
-  '10110111011010110',
-  '01001001100101001',
-  '11111110101011010',
-  '10000010011100101',
-  '10111010110011011',
-  '10111010101101001',
-  '10111010010110110',
-  '10000010110010100',
-  '11111110101101011',
-];
 
 const CAPABILITIES = [
   {
@@ -74,10 +56,49 @@ const CAPABILITIES = [
 ];
 
 export default function App() {
+  const [isCardView, setIsCardView] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return new URLSearchParams(window.location.search).get('card') === '1';
+  });
+  const [qrDataUrl, setQrDataUrl] = useState<string>('');
   const [loadingDone, setLoadingDone] = useState(false);
   const [showLoader, setShowLoader] = useState(true);
   const [activeCap, setActiveCap] = useState(0);
   const introPointer = useIntroPointer();
+
+  const cardUrl =
+    typeof window !== 'undefined'
+      ? `${window.location.origin}${window.location.pathname}?card=1`
+      : 'https://dhyeyrajpara05.github.io/dhyey-rajpara-portfolio/?card=1';
+
+  useEffect(() => {
+    QRCode.toDataURL(cardUrl, {
+      width: 240,
+      margin: 1,
+      color: { dark: '#1C1B18', light: '#F7F5F0' },
+    })
+      .then(setQrDataUrl)
+      .catch(() => {});
+  }, [cardUrl]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      setIsCardView(new URLSearchParams(window.location.search).get('card') === '1');
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const openCardView = () => {
+    window.history.pushState({}, '', `${window.location.pathname}?card=1`);
+    setIsCardView(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const closeCardView = () => {
+    window.history.pushState({}, '', window.location.pathname);
+    setIsCardView(false);
+  };
 
   useEffect(() => {
     const t1 = window.setTimeout(() => setLoadingDone(true), 650);
@@ -87,6 +108,14 @@ export default function App() {
       window.clearTimeout(t2);
     };
   }, []);
+
+  if (isCardView) {
+    return (
+      <MotionConfig reducedMotion="user">
+        <DigitalCardPage onBack={closeCardView} />
+      </MotionConfig>
+    );
+  }
 
   return (
     <MotionConfig reducedMotion="user">
@@ -333,47 +362,44 @@ export default function App() {
                 </a>
               </div>
 
-              {/* Stylish Digital Contact / QR Card */}
-              <div className="mx-auto mt-12 flex max-w-md flex-col items-center gap-5 rounded-3xl border border-charcoal/10 bg-[#FCFBF8] p-6 text-left shadow-card sm:flex-row">
-                <div className="shrink-0 rounded-2xl border border-charcoal/10 bg-ivory p-3">
-                  <svg
-                    viewBox="0 0 17 17"
-                    className="h-24 w-24 text-charcoal"
-                    aria-label="Digital contact QR emblem"
-                  >
-                    {QR_PATTERN.map((row, rIdx) =>
-                      row.split('').map((cell, cIdx) =>
-                        cell === '1' ? (
-                          <rect
-                            key={`${rIdx}-${cIdx}`}
-                            x={cIdx}
-                            y={rIdx}
-                            width={1}
-                            height={1}
-                            fill="currentColor"
-                          />
-                        ) : null,
-                      ),
-                    )}
-                  </svg>
+              {/* Scannable Digital Contact / QR Card */}
+              <a
+                href="?card=1"
+                onClick={(e) => {
+                  e.preventDefault();
+                  openCardView();
+                }}
+                className="group mx-auto mt-12 flex max-w-md flex-col items-center gap-5 rounded-3xl border border-charcoal/10 bg-[#FCFBF8] p-6 text-left shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-sec-emerald/40 hover:shadow-editorial sm:flex-row"
+              >
+                <div className="shrink-0 rounded-2xl border border-charcoal/10 bg-ivory p-2.5">
+                  {qrDataUrl ? (
+                    <img
+                      src={qrDataUrl}
+                      alt="Scan to open Dhyey Rajpara Digital ID Card"
+                      className="h-24 w-24 rounded-lg"
+                    />
+                  ) : (
+                    <div className="h-24 w-24 animate-pulse rounded-lg bg-sand" />
+                  )}
                 </div>
 
                 <div className="text-center sm:text-left">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-pastel-green px-2.5 py-0.5 font-mono text-[10px] font-medium text-sec-emerald">
                     <ShieldCheck className="h-3 w-3" />
-                    DIGITAL CONTACT CARD
+                    SCAN OR TAP · DIGITAL ID
                   </span>
-                  <p className="mt-2 font-serif text-xl font-semibold text-charcoal">
+                  <p className="mt-2 font-serif text-xl font-semibold text-charcoal group-hover:text-sec-emerald transition-colors">
                     Dhyey Rajpara
                   </p>
                   <p className="mt-0.5 font-mono text-xs text-muted">
                     rajpara2005@gmail.com
                   </p>
-                  <p className="mt-2 font-mono text-[10px] uppercase tracking-wider text-charcoal/60">
-                    Deakin University · GIFT City
+                  <p className="mt-2 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-charcoal/70">
+                    Open Mobile ID Card
+                    <ArrowUpRight className="h-3 w-3" />
                   </p>
                 </div>
-              </div>
+              </a>
             </motion.div>
           </div>
         </section>
