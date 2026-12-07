@@ -4,34 +4,30 @@ export default {
   theme: {
     extend: {
       colors: {
-        void: '#05080F',
-        panel: '#0B1220',
-        cyber: {
-          50: '#ECFFF6',
-          100: '#D1FFEA',
-          200: '#A6FFD7',
-          300: '#64FFBD',
-          400: '#22FF9E',
-          500: '#00E588',
-          600: '#00BD6E',
-          700: '#059659',
-          800: '#087549',
-          900: '#095F3D',
+        ivory: '#F7F5F0',
+        sand: '#EFECE4',
+        charcoal: '#1C1B18',
+        muted: '#646057',
+        pastel: {
+          green: '#E5ECE3',
+          blue: '#E4ECF2',
+          pink: '#F2E4E4',
+          beige: '#EFE9DF',
         },
-        neon: {
-          cyan: '#00E5FF',
-          amber: '#F59E0B',
+        sec: {
+          emerald: '#1F5E4B',
+          slate: '#2E4359',
         },
       },
       fontFamily: {
-        display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+        sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+        script: ['"Great Vibes"', 'cursive'],
         mono: ['"DM Mono"', 'ui-monospace', 'monospace'],
       },
       boxShadow: {
-        cyber: '0 0 32px -8px rgba(0, 229, 136, 0.35), 0 18px 45px -18px rgba(0, 0, 0, 0.85)',
-        'cyber-sm': '0 0 18px -6px rgba(0, 229, 136, 0.3)',
-        'cyan-sm': '0 0 18px -6px rgba(0, 229, 255, 0.35)',
+        editorial: '0 22px 50px -24px rgba(28, 27, 24, 0.16)',
+        card: '0 14px 36px -20px rgba(28, 27, 24, 0.14)',
       },
     },
   },
