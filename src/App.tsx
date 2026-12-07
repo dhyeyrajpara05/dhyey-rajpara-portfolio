@@ -23,6 +23,9 @@ const ExperienceSection = lazy(() =>
 const ProjectsSection = lazy(() =>
   import('./components/ProjectsSection').then((m) => ({ default: m.ProjectsSection })),
 );
+const ResumeSection = lazy(() =>
+  import('./components/ResumeSection').then((m) => ({ default: m.ResumeSection })),
+);
 const HowIWorkSection = lazy(() =>
   import('./components/HowIWorkSection').then((m) => ({ default: m.HowIWorkSection })),
 );
@@ -273,11 +276,12 @@ export default function App() {
           </div>
         </section>
 
-        {/* WORK EXPERIENCE, SELECTED WORK & HOW I WORK (lazy-loaded) */}
+        {/* WORK EXPERIENCE, SELECTED WORK, HOW I WORK & RESUME (lazy-loaded) */}
         <Suspense fallback={null}>
           <ExperienceSection />
           <ProjectsSection />
           <HowIWorkSection />
+          <ResumeSection />
         </Suspense>
 
         {/* SECTION 5: CONTACT / FINAL CTA */}
