@@ -37,9 +37,33 @@ const QR_PATTERN = [
   '11111110101101011',
 ];
 
+const CAPABILITIES = [
+  {
+    name: 'Cyber Security',
+    detail: 'PBKDF2-SHA256 auth, HMAC single-session enforcement & threat modeling.',
+  },
+  {
+    name: 'CTF Architecture',
+    detail: 'EcoCypher & CTF-CORE engineered for 50 teams and 200+ concurrent players.',
+  },
+  {
+    name: 'React & TypeScript',
+    detail: 'Full-stack interfaces with smooth Framer Motion & resilient API design.',
+  },
+  {
+    name: 'DevSecOps',
+    detail: '7-stage Jenkins CI/CD pipelines with automated testing & SAST gates.',
+  },
+  {
+    name: 'Tauri & Rust',
+    detail: 'Co-Leading PT-GUI desktop tooling for the Deakin Detonator Toolkit.',
+  },
+];
+
 export default function App() {
   const [loadingDone, setLoadingDone] = useState(false);
   const [showLoader, setShowLoader] = useState(true);
+  const [activeCap, setActiveCap] = useState(0);
 
   useEffect(() => {
     const t1 = window.setTimeout(() => setLoadingDone(true), 650);
@@ -81,7 +105,7 @@ export default function App() {
             </h1>
 
             <p className="mt-4 font-sans text-xs uppercase tracking-[0.26em] text-muted sm:text-sm">
-              Creative Developer &amp; Cyber Security Engineer
+              Software Developer &amp; Cyber Security Engineer
             </p>
 
             <div className="mt-10 flex flex-wrap items-center justify-center gap-6 text-xs font-medium tracking-wide text-charcoal/75">
@@ -133,28 +157,63 @@ export default function App() {
                 </h2>
 
                 <p className="mt-3 font-serif text-2xl italic text-charcoal/80 sm:text-3xl">
-                  A creative developer with a cybersecurity mindset.
+                  A software developer with a cybersecurity mindset.
                 </p>
 
                 <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
                   Currently pursuing my Master of Cyber Security at Deakin University (GIFT City), I bridge thoughtful interface design with resilient engineering—architecting live CTF platforms like EcoCypher &amp; CTF-CORE and co-leading the PT-GUI stream at Hardhat Enterprises.
                 </p>
 
-                <div className="mt-7 flex flex-wrap gap-2">
-                  {[
-                    'Cyber Security',
-                    'React & TypeScript',
-                    'DevSecOps',
-                    'CTF Architecture',
-                    'Tauri & Rust',
-                  ].map((pill) => (
-                    <span
-                      key={pill}
-                      className="rounded-full border border-charcoal/12 bg-sand/75 px-3.5 py-1 font-mono text-[11px] text-charcoal/80"
-                    >
-                      {pill}
-                    </span>
-                  ))}
+                {/* Interactive Animated Hover Strip */}
+                <div className="mt-7 rounded-2xl border border-charcoal/10 bg-[#FCFBF8]/80 p-4 shadow-card">
+                  <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-muted">
+                    <span>Hover to inspect focus</span>
+                    <span className="text-sec-emerald">0{activeCap + 1} / 0{CAPABILITIES.length}</span>
+                  </div>
+
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {CAPABILITIES.map((cap, idx) => {
+                      const isCurrent = activeCap === idx;
+                      return (
+                        <button
+                          key={cap.name}
+                          type="button"
+                          onMouseEnter={() => setActiveCap(idx)}
+                          onFocus={() => setActiveCap(idx)}
+                          className={`relative rounded-full px-3.5 py-1.5 font-mono text-[11px] transition-colors ${
+                            isCurrent
+                              ? 'text-ivory'
+                              : 'border border-charcoal/12 bg-sand/70 text-charcoal/80 hover:border-charcoal/30'
+                          }`}
+                        >
+                          {isCurrent && (
+                            <motion.span
+                              layoutId="hero-cap-pill"
+                              transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                              className="absolute inset-0 -z-10 rounded-full bg-charcoal"
+                            />
+                          )}
+                          {cap.name}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className="mt-3 min-h-[24px] border-t border-charcoal/10 pt-2.5">
+                    <AnimatePresence mode="wait">
+                      <motion.p
+                        key={CAPABILITIES[activeCap].name}
+                        initial={{ opacity: 0, y: 4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -4 }}
+                        transition={{ duration: 0.18 }}
+                        className="text-xs leading-relaxed text-charcoal/85"
+                      >
+                        <span className="mr-1.5 font-mono text-[10px] text-sec-emerald">&gt;</span>
+                        {CAPABILITIES[activeCap].detail}
+                      </motion.p>
+                    </AnimatePresence>
+                  </div>
                 </div>
 
                 <div className="mt-9 flex flex-wrap items-center gap-3">

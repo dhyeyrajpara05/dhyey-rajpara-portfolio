@@ -24,7 +24,7 @@ export function LoadingScreen({ done }: { done: boolean }) {
           Dhyey Rajpara
         </p>
         <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.26em] text-muted">
-          Creative Developer &amp; Cyber Security
+          Software Developer &amp; Cyber Security
         </p>
       </motion.div>
     </motion.div>

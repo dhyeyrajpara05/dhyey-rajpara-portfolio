@@ -1,17 +1,17 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, ShieldCheck, X } from 'lucide-react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 const navLinks = [
   { href: '#intro', label: 'Intro', id: 'intro' },
   { href: '#about', label: 'About', id: 'about' },
-  { href: '#work', label: 'Selected Work', id: 'work' },
-  { href: '#process', label: 'How I Work', id: 'process' },
+  { href: '#work', label: 'Work', id: 'work' },
+  { href: '#process', label: 'Process', id: 'process' },
   { href: '#contact', label: 'Contact', id: 'contact' },
 ];
 
 /**
- * Minimal luxury editorial navigation bar with subtle scroll transparency.
+ * Floating transparent glassmorphic pill navbar.
  */
 export function Navbar() {
   const [open, setOpen] = useState(false);
@@ -44,56 +44,59 @@ export function Navbar() {
   }, []);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'border-b border-charcoal/10 bg-ivory/85 backdrop-blur-md'
-          : 'bg-transparent'
-      }`}
-    >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
+    <header className="pointer-events-none fixed inset-x-0 top-4 z-50 px-4 sm:top-5 sm:px-6">
+      <div
+        className={`pointer-events-auto mx-auto flex h-14 max-w-4xl items-center justify-between rounded-full border px-4 transition-all duration-300 sm:px-5 ${
+          scrolled
+            ? 'border-charcoal/15 bg-ivory/65 shadow-editorial backdrop-blur-xl'
+            : 'border-charcoal/10 bg-ivory/45 shadow-card backdrop-blur-lg'
+        }`}
+      >
         <a
           href="#intro"
-          className="font-script text-2xl text-charcoal transition-opacity hover:opacity-75"
+          className="pl-1 font-script text-2xl text-charcoal transition-opacity hover:opacity-75"
         >
           Dhyey
         </a>
 
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Primary navigation">
+        <nav className="hidden items-center gap-1 md:flex" aria-label="Primary navigation">
           {navLinks.map((link) => {
             const isActive = active === link.id;
             return (
               <a
                 key={link.href}
                 href={link.href}
-                className={`relative text-xs font-medium tracking-wide transition-colors ${
+                className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium tracking-wide transition-colors ${
                   isActive ? 'text-charcoal' : 'text-muted hover:text-charcoal'
                 }`}
               >
-                {link.label}
                 {isActive && (
                   <motion.span
-                    layoutId="editorial-nav-dot"
-                    transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                    className="absolute -bottom-1.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-sec-emerald"
+                    layoutId="editorial-glass-pill"
+                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                    className="absolute inset-0 -z-10 rounded-full border border-charcoal/10 bg-ivory/90 shadow-sm"
                   />
                 )}
+                {link.label}
               </a>
             );
           })}
         </nav>
 
-        <div className="flex items-center gap-3">
-          <span className="hidden items-center gap-1.5 rounded-full border border-charcoal/10 bg-sand/70 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-sec-emerald sm:inline-flex">
-            <ShieldCheck className="h-3 w-3" />
-            SEC // DEV
-          </span>
+        <div className="flex items-center gap-2">
+          <a
+            href="#contact"
+            className="hidden items-center gap-1.5 rounded-full border border-charcoal/15 bg-charcoal px-4 py-1.5 text-xs font-medium text-ivory transition hover:bg-charcoal/85 sm:inline-flex"
+          >
+            <span>Let&apos;s Talk</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
 
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-label="Toggle navigation menu"
-            className="grid h-9 w-9 place-items-center rounded-full border border-charcoal/15 text-charcoal transition hover:bg-charcoal/5 md:hidden"
+            className="grid h-9 w-9 place-items-center rounded-full border border-charcoal/15 bg-ivory/70 text-charcoal transition hover:bg-ivory md:hidden"
           >
             {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -107,7 +110,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="mx-5 mt-1 rounded-2xl border border-charcoal/10 bg-ivory/95 p-4 shadow-editorial backdrop-blur-md md:hidden"
+            className="pointer-events-auto mx-auto mt-2 max-w-4xl rounded-3xl border border-charcoal/12 bg-ivory/85 p-4 shadow-editorial backdrop-blur-xl md:hidden"
           >
             <div className="flex flex-col gap-1">
               {navLinks.map((link) => (
@@ -115,9 +118,9 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className={`rounded-xl px-3 py-2.5 text-sm font-medium transition ${
+                  className={`rounded-2xl px-4 py-2.5 text-sm font-medium transition ${
                     active === link.id
-                      ? 'bg-pastel-green/70 text-charcoal'
+                      ? 'bg-pastel-green/75 text-charcoal'
                       : 'text-muted hover:bg-charcoal/5 hover:text-charcoal'
                   }`}
                 >
