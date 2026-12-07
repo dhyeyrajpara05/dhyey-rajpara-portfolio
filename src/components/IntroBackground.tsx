@@ -206,6 +206,148 @@ export function IntroBackground({
 
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+      {/* Layered Pastel Aura Washes & Architectural Dot Matrix */}
+      <div
+        className="absolute inset-0 opacity-45"
+        style={{
+          backgroundImage: 'radial-gradient(rgba(28, 27, 24, 0.16) 1px, transparent 1px)',
+          backgroundSize: '28px 28px',
+        }}
+      />
+      <motion.div
+        style={{ x: shiftX, y: shiftY }}
+        className="absolute -left-24 top-12 h-80 w-80 rounded-full bg-pastel-green/55 blur-3xl"
+      />
+      <motion.div
+        style={{ x: deepShiftX, y: deepShiftY }}
+        className="absolute -right-24 bottom-12 h-96 w-96 rounded-full bg-pastel-blue/55 blur-3xl"
+      />
+
+      {/* 3D Animated Journey Branch Tree */}
+      <div
+        style={{ perspective: 1100 }}
+        className="pointer-events-none absolute inset-0 hidden items-center justify-center md:flex"
+      >
+        <motion.div
+          style={{ rotateX: tiltX, rotateY: tiltY, transformStyle: 'preserve-3d' }}
+          animate={{ scale: hovered ? 1.03 : 1 }}
+          transition={{ type: 'spring', stiffness: 120, damping: 20 }}
+          className="relative h-[620px] w-full max-w-6xl"
+        >
+          <svg
+            viewBox="0 0 1200 620"
+            fill="none"
+            className="h-full w-full"
+            preserveAspectRatio="xMidYMid meet"
+          >
+            {/* Central 3D Journey Trunk */}
+            <motion.path
+              d="M 600 580 C 600 440, 600 220, 600 48"
+              stroke="rgba(31, 94, 75, 0.35)"
+              strokeWidth="2.5"
+              initial={{ pathLength: 0 }}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: 1.4, ease: 'easeOut' }}
+            />
+            <motion.path
+              d="M 600 580 C 600 440, 600 220, 600 48"
+              stroke="#1F5E4B"
+              strokeWidth="2"
+              strokeDasharray="6 14"
+              animate={{ strokeDashoffset: [0, -80] }}
+              transition={{ repeat: Infinity, duration: 3.2, ease: 'linear' }}
+            />
+
+            {/* Branch 1: 2023-2026 BCA (Bottom Left) */}
+            <motion.path
+              d="M 600 470 C 490 470, 420 420, 290 420"
+              stroke="rgba(28, 27, 24, 0.3)"
+              strokeWidth="2"
+              initial={{ pathLength: 0 }}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: 1.1, delay: 0.25 }}
+            />
+            <motion.path
+              d="M 600 470 C 490 470, 420 420, 290 420"
+              stroke="#1F5E4B"
+              strokeWidth="1.75"
+              strokeDasharray="5 12"
+              animate={{ strokeDashoffset: [0, -68] }}
+              transition={{ repeat: Infinity, duration: 2.8, ease: 'linear' }}
+            />
+
+            {/* Branch 2: Jul 2026 M.CyberSec (Top Left) */}
+            <motion.path
+              d="M 600 205 C 480 205, 410 155, 290 155"
+              stroke="rgba(28, 27, 24, 0.3)"
+              strokeWidth="2"
+              initial={{ pathLength: 0 }}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: 1.1, delay: 0.45 }}
+            />
+            <motion.path
+              d="M 600 205 C 480 205, 410 155, 290 155"
+              stroke="#1F5E4B"
+              strokeWidth="1.75"
+              strokeDasharray="5 12"
+              animate={{ strokeDashoffset: [0, -68] }}
+              transition={{ repeat: Infinity, duration: 2.6, ease: 'linear' }}
+            />
+
+            {/* Branch 3: T3 2026 PT-GUI (Top Right) */}
+            <motion.path
+              d="M 600 185 C 720 185, 790 150, 910 150"
+              stroke="rgba(28, 27, 24, 0.3)"
+              strokeWidth="2"
+              initial={{ pathLength: 0 }}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: 1.1, delay: 0.6 }}
+            />
+            <motion.path
+              d="M 600 185 C 720 185, 790 150, 910 150"
+              stroke="#2E4359"
+              strokeWidth="1.75"
+              strokeDasharray="5 12"
+              animate={{ strokeDashoffset: [0, -68] }}
+              transition={{ repeat: Infinity, duration: 2.7, ease: 'linear' }}
+            />
+
+            {/* Branch 4: Ongoing EcoCypher & CTF-CORE (Bottom Right) */}
+            <motion.path
+              d="M 600 445 C 710 445, 790 420, 910 420"
+              stroke="rgba(28, 27, 24, 0.3)"
+              strokeWidth="2"
+              initial={{ pathLength: 0 }}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: 1.1, delay: 0.75 }}
+            />
+            <motion.path
+              d="M 600 445 C 710 445, 790 420, 910 420"
+              stroke="#1F5E4B"
+              strokeWidth="1.75"
+              strokeDasharray="5 12"
+              animate={{ strokeDashoffset: [0, -68] }}
+              transition={{ repeat: Infinity, duration: 2.9, ease: 'linear' }}
+            />
+
+            {/* Trunk & Branch Endpoint Nodes */}
+            {[
+              [600, 48],
+              [600, 580],
+              [290, 420],
+              [290, 155],
+              [910, 150],
+              [910, 420],
+            ].map(([cx, cy], i) => (
+              <g key={i}>
+                <circle cx={cx} cy={cy} r="7" fill="#F7F5F0" stroke="#1F5E4B" strokeWidth="2" />
+                <circle cx={cx} cy={cy} r="3" fill="#1F5E4B" />
+              </g>
+            ))}
+          </svg>
+        </motion.div>
+      </div>
+
       {/* Top 3D Perspective Ceiling Grid */}
       <div style={{ perspective: 900 }} className="absolute -top-32 left-[-15%] right-[-15%] h-[340px]">
         <motion.div
@@ -329,7 +471,17 @@ export function IntroBackground({
             onMouseLeave={() => setActiveTool(null)}
             className={`pointer-events-auto hidden items-center gap-2 rounded-full border border-charcoal/25 px-3.5 py-1.5 font-mono text-[11px] font-medium text-charcoal shadow-card backdrop-blur-sm transition-colors hover:border-sec-emerald hover:text-sec-emerald md:absolute md:inline-flex ${tool.pos} ${tool.bg}`}
           >
-            {tool.icon}
+            <motion.span
+              animate={{ rotate: isActive ? 360 : 0 }}
+              transition={
+                isActive
+                  ? { repeat: Infinity, duration: 0.85, ease: 'linear' }
+                  : { duration: 0.25 }
+              }
+              className="inline-flex items-center justify-center"
+            >
+              {tool.icon}
+            </motion.span>
             <span>{tool.label}</span>
           </motion.div>
         );
