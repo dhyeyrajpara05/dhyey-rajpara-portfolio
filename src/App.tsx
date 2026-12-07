@@ -1,25 +1,630 @@
-import { useEffect, useState } from 'react'
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
-import { ArrowDown, ArrowRight, ArrowUpRight, AtSign, BadgeCheck, Braces, Bug, ChevronRight, Code2, Github, Globe2, GraduationCap, Linkedin, LockKeyhole, Menu, Network, Radio, Shield, ShieldCheck, Terminal, X } from 'lucide-react'
-import { projects, skills, socialLinks, stats } from './data/portfolio'
-import './index.css'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  AtSign,
+  BadgeCheck,
+  Braces,
+  Bug,
+  Code2,
+  Github,
+  Globe2,
+  GraduationCap,
+  Linkedin,
+  LockKeyhole,
+  Network,
+  Shield,
+  ShieldCheck,
+  Sparkles,
+  Terminal,
+} from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { LoadingScreen } from './components/LoadingScreen';
+import { Navbar } from './components/Navbar';
+import { ProjectsSection } from './components/ProjectsSection';
+import { skills, socialLinks, stats } from './data/portfolio';
 
-const sectionIds = ['about','security','skills','projects','experience','certifications','contact']
-const reveal = { hidden: { opacity:0, y:22 }, visible: { opacity:1, y:0, transition:{duration:.55, ease:'easeOut'} } }
-function SectionTitle({ eyebrow, title, children }: { eyebrow:string; title:string; children?:React.ReactNode }) { return <motion.div variants={reveal} initial="hidden" whileInView="visible" viewport={{once:true, margin:'-70px'}} className="section-title"><span className="eyebrow">{eyebrow}</span><h2>{title}</h2>{children && <p>{children}</p>}</motion.div> }
-function Navbar() { const [menu,setMenu]=useState(false); const [scrolled,setScrolled]=useState(false); useEffect(()=>{const onScroll=()=>setScrolled(window.scrollY>28);window.addEventListener('scroll',onScroll);return()=>window.removeEventListener('scroll',onScroll)},[]); return <header className={`nav-wrap ${scrolled?'scrolled':''}`}><nav className="nav shell"><a className="brand" href="#home" aria-label="Dhyey Rajpara home"><span className="brand-mark">D<span>R</span></span><span className="brand-copy"><b>Dhyey Rajpara</b><small>Cyber Security Student</small></span></a><div className={`nav-links ${menu?'open':''}`}>{sectionIds.map((id,i)=><a onClick={()=>setMenu(false)} href={`#${id}`} key={id}>{['About','Security','Skills','Projects','Experience','Certificates','Contact'][i]}</a>)}</div><div className="nav-actions"><a className="nav-social" href={socialLinks.github} aria-label="GitHub"><Github/></a><a className="nav-social" href={socialLinks.linkedin} aria-label="LinkedIn"><Linkedin/></a><a className="button button-small" href="#contact">Let’s connect <ArrowUpRight size={15}/></a><button className="menu-toggle" onClick={()=>setMenu(!menu)} aria-label={menu?'Close menu':'Open menu'}>{menu?<X/>:<Menu/>}</button></div></nav></header> }
-function Hero() { const [role,setRole]=useState(0); useEffect(()=>{const t=setInterval(()=>setRole(r=>(r+1)%4),2600);return()=>clearInterval(t)},[]); return <section id="home" className="hero"><div className="hero-grid"/><div className="hero-orb"/><div className="shell hero-layout"><motion.div initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{duration:.7}} className="hero-copy"><span className="status-badge"><i/> CYBER SECURITY STUDENT</span><p className="hero-kicker">Hello, I’m</p><h1>Dhyey<br/><span>Rajpara.</span></h1><div className="role-line"><span className="prompt">&gt;</span> <AnimatePresence mode="wait"><motion.span key={role} initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-8}} transition={{duration:.2}}>{['Cyber Security Student','Full Stack Developer','Security Researcher','Problem Solver'][role]}</motion.span></AnimatePresence><i className="cursor"/></div><p className="hero-intro">Building secure applications, exploring offensive and defensive security, and turning technical ideas into practical solutions.</p><div className="hero-ctas"><a className="button" href="#projects">View my projects <ArrowRight size={16}/></a><a className="button button-outline" href={socialLinks.linkedin} target="_blank" rel="noreferrer">Connect on LinkedIn <ArrowUpRight size={16}/></a></div><div className="hero-social"><span>FIND ME ON</span><a href={socialLinks.github} target="_blank" rel="noreferrer"><Github/> GitHub</a><a href={socialLinks.tryhackme} target="_blank" rel="noreferrer"><Shield/> TryHackMe</a><a href={socialLinks.linkedin} target="_blank" rel="noreferrer"><Linkedin/> LinkedIn</a></div></motion.div><motion.div initial={{opacity:0,x:28}} animate={{opacity:1,x:0}} transition={{duration:.8,delay:.15}} className="terminal-wrap"><div className="terminal-glow"/><div className="terminal"><div className="terminal-bar"><div className="window-dots"><i/><i/><i/></div><span><Terminal size={13}/> dhyey@portfolio — identity</span><span className="terminal-live"><i/> LIVE</span></div><div className="terminal-body"><div className="terminal-topline">SECURITY PROFILE <span>SYS.001</span></div><div className="terminal-symbol"><div className="symbol-ring"><ShieldCheck size={42}/><span/></div></div><div className="terminal-row"><span><b>01</b> system.status</span><strong className="ok">SECURE</strong></div><div className="terminal-row"><span><b>02</b> identity</span><strong>Dhyey Rajpara</strong></div><div className="terminal-row"><span><b>03</b> specialization</span><strong>CYBER SECURITY</strong></div><div className="terminal-row"><span><b>04</b> current.focus</span><strong>SECURE CODING</strong></div><div className="terminal-row"><span><b>05</b> environment</span><strong>KALI LINUX</strong></div><div className="terminal-foot"><span><i/> ALL SYSTEMS OPERATIONAL</span><span>LAT 23.02° N</span></div></div></div><div className="terminal-float"><span className="float-icon"><LockKeyhole/></span><span>BUILDING<br/><b>WITH SECURITY</b></span><span className="float-check"><BadgeCheck/></span></div><span className="hero-index">FIG. 01 <span>—</span> PERSONAL SECURITY PROFILE</span></motion.div></div><a className="scroll-cue" href="#about"><span>SCROLL TO EXPLORE</span><ArrowDown size={15}/></a></section> }
-function Stats() { return <div className="stats-shell shell"><div className="stats-card">{stats.map((s,i)=><motion.div key={s.label} className="stat" initial={{opacity:0,y:12}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{delay:i*.1}}><strong>{s.value}</strong><span>{s.label}</span></motion.div>)}</div></div> }
-function About() { return <section id="about" className="section shell"><SectionTitle eyebrow="01 / ABOUT ME" title="Curiosity, backed by code."/><div className="about-grid"><motion.div variants={reveal} initial="hidden" whileInView="visible" viewport={{once:true}} className="about-copy"><p className="lead">I’m a Master’s student specializing in <span>Cyber Security</span>, with a foundation in software development.</p><p>I enjoy building applications, analysing security vulnerabilities, experimenting with security tools and learning how systems can be designed more securely. I’m especially interested in the practical space where thoughtful engineering and security meet.</p><a className="text-link" href="#contact">A little more about my work <ArrowRight size={16}/></a></motion.div><motion.div variants={reveal} initial="hidden" whileInView="visible" viewport={{once:true}} className="profile-card"><div className="card-label"><span><Radio size={14}/> CURRENT PROFILE</span><span className="tiny-status"><i/> ACTIVE</span></div><div className="profile-education"><div className="profile-icon"><GraduationCap/></div><div><small>EDUCATION</small><h3>Master’s in Cyber Security</h3><p>Focused on security engineering &amp; research</p></div></div><div className="profile-divider"/><div className="profile-lists"><div><small>FOCUS AREAS</small><div className="mini-tags">{['Secure coding','Network security','Web security','Threat analysis'].map(t=><span key={t}>{t}</span>)}</div></div><div><small>CURRENTLY EXPLORING</small><div className="mini-tags muted">{['OWASP','Wireshark','Burp Suite','Linux','Cloud security'].map(t=><span key={t}>{t}</span>)}</div></div></div></motion.div></div></section> }
-function Security() { const cards=[{icon:Network,title:'Network security',desc:'Mapping systems, protocols and the controls that keep them resilient.',tools:'NMAP · WIRESHARK'},{icon:Globe2,title:'Web security',desc:'Understanding common application vulnerabilities and safer development.',tools:'BURP SUITE · OWASP'},{icon:Code2,title:'Secure coding',desc:'Building with security in mind, from input handling to application design.',tools:'SONARQUBE · CODE REVIEW'},{icon:Bug,title:'Vulnerability analysis',desc:'Finding weaknesses, understanding their impact and communicating fixes.',tools:'OWASP ZAP · KALI'},{icon:ShieldCheck,title:'Security testing',desc:'Applying repeatable checks to improve confidence in software and systems.',tools:'DAST · SAST · MANUAL'},{icon:Braces,title:'Threat analysis',desc:'Thinking through attack paths and risks before they become incidents.',tools:'THREAT MODELING · MITRE'}];return <section id="security" className="section section-alt"><div className="shell"><SectionTitle eyebrow="02 / SECURITY PRACTICE" title="Security is a way of thinking."/><div className="security-grid">{cards.map((c,i)=><motion.article variants={reveal} initial="hidden" whileInView="visible" viewport={{once:true}} transition={{delay:i*.05}} className="security-card" key={c.title}><div className="security-card-top"><span className="security-icon"><c.icon size={20}/></span><span className="card-index">0{i+1}</span></div><h3>{c.title}</h3><p>{c.desc}</p><span className="tool-line">{c.tools}</span><span className="corner-arrow"><ArrowUpRight size={15}/></span></motion.article>)}</div></div></section> }
-function Skills() {return <section id="skills" className="section shell"><SectionTitle eyebrow="03 / TOOLKIT" title="Tools for the work ahead."/><div className="skills-grid">{skills.map((g,i)=><motion.article variants={reveal} initial="hidden" whileInView="visible" viewport={{once:true}} transition={{delay:i*.08}} className="skill-group" key={g.title}><div className="skill-heading"><span>{g.icon}</span><h3>{g.title}</h3></div><div className="skill-tags">{g.items.map(s=><span key={s}>{s}</span>)}</div></motion.article>)}</div><p className="skills-note"><span/> Always learning. The toolkit grows with every project.</p></section> }
-function Projects() { const [filter,setFilter]=useState('ALL');const [active,setActive]=useState<(typeof projects)[number]|null>(null);const filters=['ALL','CYBERSECURITY','WEB','FULL STACK','ACADEMIC'];const shown=projects.filter(p=>filter==='ALL'||p.kind===filter);useEffect(()=>{if(!active)return;const old=document.body.style.overflow;document.body.style.overflow='hidden';const key=(e:KeyboardEvent)=>e.key==='Escape'&&setActive(null);window.addEventListener('keydown',key);return()=>{document.body.style.overflow=old;window.removeEventListener('keydown',key)}},[active]);return <section id="projects" className="section section-alt"><div className="shell"><SectionTitle eyebrow="03 / FEATURED PROJECTS" title="Projects with a purpose."/><div className="project-toolbar"><p>A selection of things I’ve built, explored and learned from.</p><div className="filters" role="group" aria-label="Filter projects">{filters.map(f=><button className={filter===f?'active':''} onClick={()=>setFilter(f)} key={f}>{f}</button>)}</div></div><motion.div layout className="project-grid">{shown.map((p,i)=><motion.article layout key={p.title} initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} exit={{opacity:0}} transition={{duration:.25,delay:i*.04}} className="project-card" onClick={()=>setActive(p)} onKeyDown={e=>e.key==='Enter'&&setActive(p)} tabIndex={0} role="button" aria-label={`View details for ${p.title}`}><div className={`project-visual visual-${i%5}`}><div className="visual-grid"/><span className="project-visual-label">PROJECT / {p.number}</span><div className="visual-art"><span className="orbit orbit-a"/><span className="orbit orbit-b"/><div className="art-core">{p.kind==='CYBERSECURITY'?<ShieldCheck/>:p.kind==='FULL STACK'?<Code2/>:p.kind==='ACADEMIC'?<Terminal/>:<Globe2/>}</div></div><span className="visual-category">{p.category.toUpperCase()}</span></div><div className="project-info"><div className="project-heading"><h3>{p.title}</h3><ArrowUpRight size={17}/></div><p>{p.description}</p><div className="project-tags">{p.tags.map(t=><span key={t}>{t}</span>)}</div><div className="project-security"><Shield size={13}/><span>{p.security}</span></div></div></motion.article>)}</motion.div><div className="projects-bottom"><span>MORE IN THE REPOSITORY</span><a href={socialLinks.github} target="_blank" rel="noreferrer">Explore GitHub <ArrowUpRight size={15}/></a></div></div><AnimatePresence>{active&&<motion.div className="modal-backdrop" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onMouseDown={e=>e.target===e.currentTarget&&setActive(null)}><motion.div role="dialog" aria-modal="true" aria-labelledby="modal-title" className="project-modal" initial={{opacity:0,y:22,scale:.98}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:12,scale:.98}}><button className="modal-close" onClick={()=>setActive(null)} aria-label="Close project details"><X/></button><span className="eyebrow">PROJECT / {active.number} · {active.category.toUpperCase()}</span><h2 id="modal-title">{active.title}</h2><p className="modal-intro">{active.description}</p><div className="modal-columns"><div><small>THE CHALLENGE</small><p>{active.problem}</p></div><div><small>THE APPROACH</small><p>{active.solution}</p></div></div><div className="modal-block"><small>KEY FEATURES</small><ul>{active.features.map(f=><li key={f}><ChevronRight size={15}/>{f}</li>)}</ul></div><div className="modal-block"><small>TECHNOLOGIES</small><div className="project-tags">{active.tags.map(t=><span key={t}>{t}</span>)}</div></div><div className="modal-security"><ShieldCheck size={17}/><div><small>SECURITY NOTES</small><p>{active.security}</p></div></div><div className="modal-actions"><a className="button" href={active.github} target="_blank" rel="noreferrer" onClick={e=>e.stopPropagation()}><Github size={16}/> Repository <ArrowUpRight size={14}/></a>{active.demo&&<a className="button button-outline" href={active.demo} target="_blank" rel="noreferrer">Live demo <ArrowUpRight size={14}/></a>}</div></motion.div></motion.div>}</AnimatePresence></section> }
-function Experience() { return <section id="experience" className="section shell"><SectionTitle eyebrow="04 / EXPERIENCE & EDUCATION" title="Learning by building."/><div className="journey-grid"><div><div className="subsection-label"><span>01</span> EXPERIENCE</div><article className="timeline-card"><span className="timeline-dot"/><div className="timeline-meta"><span>INTERNSHIP</span><span>DEVELOPMENT</span></div><h3>MERN Stack Development</h3><p className="timeline-place">Software Development Internship · Organization details to be added</p><p>Worked across the full stack to build practical web application features, strengthen development fundamentals and learn collaborative delivery.</p><div className="project-tags">{['MongoDB','Express','React','Node.js'].map(t=><span key={t}>{t}</span>)}</div></article><div className="subsection-label education-label"><span>02</span> EDUCATION</div><article className="timeline-card education-card"><span className="timeline-dot"/><div className="timeline-meta"><span>POSTGRADUATE</span><span>CURRENT</span></div><h3>Master’s in Cyber Security</h3><p className="timeline-place">University and campus details to be added</p><p>Relevant areas include network security, web application security, secure software and threat analysis.</p></article><article className="timeline-card education-card"><span className="timeline-dot muted-dot"/><div className="timeline-meta"><span>UNDERGRADUATE</span></div><h3>Bachelor of Computer Applications</h3><p className="timeline-place">Institution details to be added</p><p>A grounding in programming, application development and computer systems.</p></article></div><div><div id="certifications" className="subsection-label"><span>03</span> CERTIFICATIONS</div><div className="certificate-card"><div className="certificate-icon"><BadgeCheck/></div><div><span className="certificate-status">CREDENTIALS</span><h3>Certifications &amp; learning</h3><p>Professional credentials and course details will be added as they’re earned.</p><span className="credential-placeholder">CERTIFICATE DETAILS TO BE UPDATED</span></div></div><div className="journey-card"><div className="journey-card-art"><div className="journey-rings"><ShieldCheck/></div><span>CONTINUOUS LEARNING</span></div><div className="journey-copy"><span className="eyebrow">05 / CYBER JOURNEY</span><h3>Curiosity doesn’t clock out.</h3><p>From hands-on labs to new ideas in application security, I’m building experience one challenge at a time.</p><div className="profile-links"><a href={socialLinks.github} target="_blank" rel="noreferrer"><Github/><span><small>GITHUB</small>View repositories</span><ArrowUpRight/></a><a href={socialLinks.linkedin} target="_blank" rel="noreferrer"><Linkedin/><span><small>LINKEDIN</small>Professional profile</span><ArrowUpRight/></a><a href={socialLinks.tryhackme} target="_blank" rel="noreferrer"><Shield/><span><small>TRYHACKME</small>Cyber journey</span><ArrowUpRight/></a></div></div></div></div></div></section> }
-function Achievements() { const items=[{n:'01',label:'PROJECT WORK',title:'Five builds, different problems.',text:'A portfolio spanning web products, desktop software and security focused learning.'},{n:'02',label:'SECURITY PRACTICE',title:'Security in the build process.',text:'DocuPoint explores vulnerable patterns alongside safer implementations and security controls.'},{n:'03',label:'CONTINUOUS LEARNING',title:'A growing technical toolkit.',text:'Cybersecurity, development and platform skills keep evolving through hands-on work.'}]; return <section className="section section-alt"><div className="shell"><SectionTitle eyebrow="MILESTONES / IN PROGRESS" title="Small steps. Stronger systems."/><div className="achievement-grid">{items.map(item=><article className="achievement-card" key={item.n}><span className="achievement-number">{item.n}</span><span className="eyebrow">{item.label}</span><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></div></section> }function GitHub() {return <section className="github-band"><div className="shell github-inner"><span className="github-mark"><Github size={25}/></span><div><span className="eyebrow">OPEN SOURCE / ONGOING</span><h2>Explore my code.</h2><p>Projects, experiments and the occasional rabbit hole — all in one place.</p></div><a className="button button-outline" href={socialLinks.github} target="_blank" rel="noreferrer">Visit GitHub <ArrowUpRight size={15}/></a></div></section>}
-function Contact() { const [sent,setSent]=useState(false);return <section id="contact" className="section shell contact-section"><div className="contact-grid"><div><SectionTitle eyebrow="06 / CONTACT" title="Let’s build something secure."/><p className="contact-intro">Have a project idea, a question, or just want to talk security? My inbox is open.</p><a className="email-link" href={socialLinks.email}><AtSign size={18}/> hello@dhyeyrajpara.dev <ArrowUpRight size={15}/></a><div className="contact-socials"><a href={socialLinks.linkedin} target="_blank" rel="noreferrer"><Linkedin/>LinkedIn</a><a href={socialLinks.github} target="_blank" rel="noreferrer"><Github/>GitHub</a><a href={socialLinks.tryhackme} target="_blank" rel="noreferrer"><Shield/>TryHackMe</a></div></div><form className="contact-form" onSubmit={e=>{e.preventDefault();setSent(true)}}><div className="form-label"><span>START A CONVERSATION</span><span>01 — 03</span></div><label>Name<input required name="name" placeholder="Your name" autoComplete="name"/></label><label>Email<input required name="email" type="email" placeholder="you@example.com" autoComplete="email"/></label><label>Message<textarea required name="message" rows={4} placeholder="What’s on your mind?"/></label><button type="submit" className="button">{sent?'Message noted':'Send a message'} <ArrowRight size={16}/></button><p className="form-note">Frontend preview — connect Formspree or EmailJS to enable delivery.</p></form></div><footer className="footer"><a className="brand" href="#home"><span className="brand-mark">D<span>R</span></span><span className="brand-copy"><b>Dhyey Rajpara</b><small>Cyber Security Student · Developer</small></span></a><p>Designed &amp; built with curiosity, code and security in mind.</p><div className="footer-online"><i/> SYSTEM ONLINE</div></footer></section> }
-function LoadingScreen() { return <motion.div className="loading-screen" role="status" aria-live="polite" initial={{opacity:1}} exit={{opacity:0,transition:{duration:.38,ease:'easeOut'}}}><div className="loading-top"><span className="brand-mark">D<span>R</span></span><span>DHYEY RAJPARA <i/> PORTFOLIO</span></div><div className="loading-center"><div className="loading-emblem"><ShieldCheck size={25}/><i/></div><span className="eyebrow">PERSONAL SECURITY PROFILE</span><h1>Building a more<br/><span>secure future.</span></h1><div className="loading-progress"><span/></div><p><span>INITIALIZING PORTFOLIO</span><span className="loading-dots"><i/><i/><i/></span></p></div><div className="loading-bottom"><span>CYBER SECURITY · DEVELOPMENT · CURIOSITY</span><span>DR / 01</span></div></motion.div> }function App() { const reduce=useReducedMotion(); const [loading,setLoading]=useState(true); useEffect(()=>{const timer=window.setTimeout(()=>setLoading(false),reduce?100:1000);return()=>window.clearTimeout(timer)},[reduce]); return <div className={reduce?'app reduced-motion':'app'}><AnimatePresence>{loading&&<LoadingScreen/>}</AnimatePresence><Navbar/><main><Hero/><Stats/><About/><Security/><Skills/><Projects/><Experience/><Achievements/><GitHub/><Contact/></main></div> }
-export default App
+const ROLES = [
+  'Master of Cyber Security @ Deakin',
+  'Full-Stack & CTF Platform Builder',
+  'Co-Lead PT-GUI @ Hardhat Enterprises',
+  'DevSecOps & AppSec Practitioner',
+];
 
+const SECURITY_PRACTICE = [
+  {
+    icon: Network,
+    title: 'Network Security',
+    desc: 'Mapping systems, traffic flows, and defensive controls that keep infrastructure resilient.',
+    tools: 'NMAP · WIRESHARK',
+  },
+  {
+    icon: Globe2,
+    title: 'Web App Security',
+    desc: 'Defending authentication, sessions, rate limits, and APIs against real-world abuse.',
+    tools: 'BURP SUITE · OWASP',
+  },
+  {
+    icon: Code2,
+    title: 'Secure Engineering',
+    desc: 'Shipping production apps with PBKDF2 hashing, HMAC tokens, CSP, and Turnstile gates.',
+    tools: 'TYPESCRIPT · SONARQUBE',
+  },
+  {
+    icon: Bug,
+    title: 'Vulnerability Analysis',
+    desc: 'Identifying flaws, reproducing impact responsibly, and writing clean remediations.',
+    tools: 'OWASP ZAP · KALI',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'DevSecOps Pipelines',
+    desc: 'Automating build, test, static analysis, and security scan gates in CI/CD.',
+    tools: 'JENKINS · DOCKER',
+  },
+  {
+    icon: Braces,
+    title: 'Threat Modeling',
+    desc: 'Analyzing attack paths early—from CTF anti-cheat design to enterprise BEC defenses.',
+    tools: 'THREAT MODELING · MITRE',
+  },
+];
 
+function CountUp({ to, suffix = '' }: { to: number; suffix?: string }) {
+  const [val, setVal] = useState(0);
+  const [started, setStarted] = useState(false);
 
+  useEffect(() => {
+    if (!started) return;
+    let raf = 0;
+    const t0 = performance.now();
+    const dur = 900;
+    const step = (t: number) => {
+      const k = Math.min(1, (t - t0) / dur);
+      setVal(Math.round(to * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [started, to]);
 
+  return (
+    <motion.span
+      onViewportEnter={() => setStarted(true)}
+      viewport={{ once: true }}
+      className="tabular-nums"
+    >
+      {val}
+      {suffix}
+    </motion.span>
+  );
+}
+
+function SectionHeading({
+  eyebrow,
+  title,
+  subtitle,
+}: {
+  eyebrow: string;
+  title: string;
+  subtitle?: string;
+}) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-70px' }}
+      transition={{ duration: 0.55 }}
+    >
+      <span className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-orange-600">
+        {eyebrow}
+      </span>
+      <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">
+        {title}
+      </h2>
+      {subtitle && <p className="mt-2 max-w-xl text-[15px] text-zinc-600">{subtitle}</p>}
+    </motion.div>
+  );
+}
+
+export function App() {
+  const reduce = useReducedMotion();
+  const [loading, setLoading] = useState(true);
+  const [roleIdx, setRoleIdx] = useState(0);
+  const [sent, setSent] = useState(false);
+
+  useEffect(() => {
+    const t = window.setTimeout(() => setLoading(false), reduce ? 120 : 1050);
+    return () => window.clearTimeout(t);
+  }, [reduce]);
+
+  useEffect(() => {
+    const t = window.setInterval(() => setRoleIdx((i) => (i + 1) % ROLES.length), 2600);
+    return () => window.clearInterval(t);
+  }, []);
+
+  return (
+    <div className="relative min-h-screen bg-[#FFFDF9] text-zinc-900">
+      <AnimatePresence>{loading && <LoadingScreen done={!loading} />}</AnimatePresence>
+
+      {/* Ambient warm orange background orbs for glassmorphism */}
+      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+        <div className="orb-a absolute -left-32 top-10 h-[420px] w-[420px] rounded-full bg-orange-300/25 blur-3xl" />
+        <div className="orb-b absolute -right-24 top-1/3 h-[460px] w-[460px] rounded-full bg-amber-300/20 blur-3xl" />
+        <div className="orb-a absolute bottom-0 left-1/3 h-[380px] w-[380px] rounded-full bg-orange-200/25 blur-3xl" />
+      </div>
+
+      <Navbar />
+
+      <main>
+        {/* HERO */}
+        <section id="home" className="relative mx-auto max-w-6xl px-5 pb-16 pt-32 sm:px-8 sm:pt-36">
+          <div className="grid items-center gap-12 lg:grid-cols-[1.12fr_0.88fr]">
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <span className="glass-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 font-mono text-[11px] font-medium uppercase tracking-wider text-orange-700">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-orange-500" />
+                Deakin University · GIFT City
+              </span>
+
+              <h1 className="mt-6 font-display text-5xl font-bold leading-[1.03] tracking-tight text-zinc-900 sm:text-7xl">
+                Dhyey{' '}
+                <span className="bg-gradient-to-r from-orange-500 via-orange-600 to-amber-500 bg-clip-text text-transparent">
+                  Rajpara.
+                </span>
+              </h1>
+
+              <div className="mt-5 flex h-7 items-center gap-2 font-mono text-sm text-zinc-700">
+                <span className="font-bold text-orange-600">&gt;</span>
+                <AnimatePresence mode="wait">
+                  <motion.span
+                    key={roleIdx}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.22 }}
+                  >
+                    {ROLES[roleIdx]}
+                  </motion.span>
+                </AnimatePresence>
+              </div>
+
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-zinc-600 sm:text-[17px]">
+                I ship code, secure applications, and build live platforms—from production university CTF systems to full-stack products and Jenkins DevSecOps pipelines.
+              </p>
+
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a href="#projects" className="btn-primary">
+                  Explore GitHub Projects <ArrowRight size={16} />
+                </a>
+                <a
+                  href={socialLinks.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-glass"
+                >
+                  <Github size={16} /> @dhyeyrajpara05 <ArrowUpRight size={15} />
+                </a>
+              </div>
+            </motion.div>
+
+            {/* Frosted glass security identity card */}
+            <motion.div
+              initial={{ opacity: 0, y: 26, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.75, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+              className="relative"
+            >
+              <div className="glass-panel overflow-hidden p-6">
+                <div className="flex items-center justify-between border-b border-orange-100 pb-4 font-mono text-xs text-zinc-500">
+                  <span className="flex items-center gap-2">
+                    <Terminal size={14} className="text-orange-600" />
+                    dhyey@gift-city — profile
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-100 px-2.5 py-0.5 text-[10px] font-semibold text-orange-700">
+                    <span className="h-1.5 w-1.5 rounded-full bg-orange-500" />
+                    ACTIVE
+                  </span>
+                </div>
+
+                <div className="my-6 flex items-center gap-4">
+                  <div className="relative grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-orange-500 to-orange-600 text-white shadow-[0_12px_28px_-8px_rgba(234,88,12,0.6)]">
+                    <ShieldCheck size={30} />
+                  </div>
+                  <div>
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-orange-600">
+                      I ship code. The repo is the proof.
+                    </p>
+                    <p className="mt-1 font-display text-xl font-bold text-zinc-900">
+                      Cyber Security &amp; Engineering
+                    </p>
+                  </div>
+                </div>
+
+                <div className="space-y-2.5 font-mono text-xs">
+                  {[
+                    ['01', 'degree', 'Master of Cyber Security'],
+                    ['02', 'campus', 'Deakin GIFT City, India'],
+                    ['03', 'leadership', 'Co-Lead PT-GUI (Hardhat)'],
+                    ['04', 'latest.ship', 'EcoCypher & CTF-CORE'],
+                  ].map(([idx, key, val]) => (
+                    <div
+                      key={idx}
+                      className="flex items-center justify-between rounded-xl border border-orange-100/80 bg-white/75 px-3.5 py-2.5"
+                    >
+                      <span className="text-zinc-500">
+                        <b className="mr-2 font-normal text-orange-500">{idx}</b>
+                        {key}
+                      </span>
+                      <span className="font-semibold text-zinc-900">{val}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-5 flex items-center justify-between rounded-2xl bg-gradient-to-r from-orange-500 to-orange-600 px-4 py-3 text-white">
+                  <span className="flex items-center gap-2 text-xs font-semibold">
+                    <LockKeyhole size={15} />
+                    Building with security by default
+                  </span>
+                  <BadgeCheck size={17} />
+                </div>
+              </div>
+            </motion.div>
+          </div>
+
+          <div className="mt-12 flex justify-center">
+            <a
+              href="#stats"
+              className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500 transition hover:text-orange-600"
+            >
+              Scroll to explore <ArrowDown size={14} />
+            </a>
+          </div>
+        </section>
+
+        {/* STATS */}
+        <section id="stats" className="mx-auto max-w-6xl px-5 sm:px-8">
+          <div className="glass-panel grid grid-cols-2 divide-y divide-orange-100 sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+            {stats.map((s, i) => (
+              <motion.div
+                key={s.label}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.08 }}
+                className="p-6 text-center sm:p-7"
+              >
+                <p className="font-display text-3xl font-bold text-orange-600 sm:text-4xl">
+                  <CountUp to={s.value} suffix={s.suffix} />
+                </p>
+                <p className="mt-1 font-mono text-xs text-zinc-600">{s.label}</p>
+              </motion.div>
+            ))}
+          </div>
+        </section>
+
+        {/* ABOUT */}
+        <section id="about" className="mx-auto max-w-6xl px-5 py-24 sm:px-8">
+          <SectionHeading
+            eyebrow="01 / About Me"
+            title="Curiosity, backed by shipped code."
+          />
+          <div className="mt-10 grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="glass-panel p-7 sm:p-8"
+            >
+              <p className="font-display text-xl font-semibold leading-snug text-zinc-900 sm:text-2xl">
+                I’m a <span className="text-orange-600">Master of Cyber Security</span> student at Deakin University (GIFT City), combining offensive/defensive security with full-stack engineering.
+              </p>
+              <p className="mt-4 text-[15px] leading-relaxed text-zinc-600">
+                From architecting live university CTF platforms like EcoCypher and CTF-CORE for 200+ players to co-leading the PT-GUI Design, Development &amp; Integration stream on the Deakin Detonator Toolkit, I focus on practical security engineering that holds up in production.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a href="#projects" className="btn-primary py-2.5 text-xs">
+                  See my work <ArrowRight size={15} />
+                </a>
+                <a href="#contact" className="btn-glass py-2.5 text-xs">
+                  Get in touch
+                </a>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="glass-panel flex flex-col justify-between p-7 sm:p-8"
+            >
+              <div className="flex items-start gap-4">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-orange-100 text-orange-600">
+                  <GraduationCap size={24} />
+                </span>
+                <div>
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-orange-600">
+                    Current Focus
+                  </span>
+                  <h3 className="mt-1 font-display text-lg font-bold text-zinc-900">
+                    Master of Cyber Security
+                  </h3>
+                  <p className="text-sm text-zinc-600">
+                    Deakin University · GIFT City Campus, Surat/Gandhinagar
+                  </p>
+                </div>
+              </div>
+
+              <div className="my-6 h-px bg-orange-100" />
+
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+                  Currently Active In
+                </p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {[
+                    'PT-GUI Co-Lead (Hardhat)',
+                    'Deakin Research & Tech Club',
+                    'CTF Platform Architecture',
+                    'Analytics for Security & Privacy',
+                  ].map((item) => (
+                    <span
+                      key={item}
+                      className="rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-xs font-medium text-orange-800"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* SECURITY PRACTICE */}
+        <section id="security" className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
+          <SectionHeading
+            eyebrow="02 / Security Practice"
+            title="Security is built in, not bolted on."
+            subtitle="Practical areas I apply across applications, pipelines, and labs."
+          />
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {SECURITY_PRACTICE.map((c, i) => (
+              <motion.article
+                key={c.title}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.05 }}
+                whileHover={{ y: -4 }}
+                className="glass-panel flex flex-col p-6 transition-colors hover:border-orange-400/80"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="grid h-10 w-10 place-items-center rounded-2xl bg-orange-100 text-orange-600">
+                    <c.icon size={20} />
+                  </span>
+                  <span className="font-mono text-xs text-zinc-400">0{i + 1}</span>
+                </div>
+                <h3 className="mt-4 font-display text-lg font-bold text-zinc-900">{c.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-600">{c.desc}</p>
+                <span className="mt-auto pt-4 font-mono text-[11px] font-medium tracking-wider text-orange-600">
+                  {c.tools}
+                </span>
+              </motion.article>
+            ))}
+          </div>
+        </section>
+
+        {/* SKILLS */}
+        <section id="skills" className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
+          <SectionHeading
+            eyebrow="03 / Toolkit"
+            title="Languages, security tools & cloud."
+          />
+          <div className="mt-10 grid gap-5 sm:grid-cols-2">
+            {skills.map((group, i) => (
+              <motion.div
+                key={group.title}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.06 }}
+                className="glass-panel p-6"
+              >
+                <h3 className="flex items-center gap-2 font-display text-lg font-bold text-zinc-900">
+                  <Sparkles size={17} className="text-orange-500" />
+                  {group.title}
+                </h3>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {group.items.map((item) => (
+                    <span
+                      key={item}
+                      className="rounded-full border border-orange-200/70 bg-white/80 px-3 py-1.5 text-xs font-medium text-zinc-700 transition hover:border-orange-400 hover:bg-orange-50 hover:text-orange-700"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </section>
+
+        {/* PROJECTS */}
+        <ProjectsSection />
+
+        {/* EXPERIENCE & EDUCATION */}
+        <section id="experience" className="mx-auto max-w-6xl px-5 py-24 sm:px-8">
+          <SectionHeading
+            eyebrow="05 / Journey"
+            title="Experience &amp; Education."
+          />
+          <div className="mt-10 grid gap-8 lg:grid-cols-2">
+            <div className="space-y-5">
+              <div className="glass-panel p-6">
+                <span className="rounded-full bg-orange-100 px-3 py-1 font-mono text-[11px] font-semibold uppercase text-orange-700">
+                  Leadership · Open Source
+                </span>
+                <h3 className="mt-3 font-display text-lg font-bold text-zinc-900">
+                  Co-Lead, Design, Dev &amp; Integration — Hardhat Enterprises
+                </h3>
+                <p className="mt-1 text-sm text-zinc-600">
+                  Co-leading the PT-GUI stream for the Deakin Detonator Toolkit (Tauri, React, Mantine), shipping validation fixes and UI improvements.
+                </p>
+              </div>
+
+              <div className="glass-panel p-6">
+                <span className="rounded-full bg-orange-100 px-3 py-1 font-mono text-[11px] font-semibold uppercase text-orange-700">
+                  Event Engineering · Deakin R&amp;T Club
+                </span>
+                <h3 className="mt-3 font-display text-lg font-bold text-zinc-900">
+                  EcoCypher &amp; CTF-CORE Platform Architect
+                </h3>
+                <p className="mt-1 text-sm text-zinc-600">
+                  Built and deployed the live CTF &amp; Shark Tank platform for ~50 teams / ~200 students with Upstash Redis, Turnstile, and Pyodide.
+                </p>
+              </div>
+
+              <div className="glass-panel p-6">
+                <span className="rounded-full bg-zinc-100 px-3 py-1 font-mono text-[11px] font-semibold uppercase text-zinc-700">
+                  Internship · Full Stack
+                </span>
+                <h3 className="mt-3 font-display text-lg font-bold text-zinc-900">
+                  MERN Stack Development
+                </h3>
+                <p className="mt-1 text-sm text-zinc-600">
+                  Built full-stack web features across MongoDB, Express, React, and Node.js with collaborative Git workflows.
+                </p>
+              </div>
+            </div>
+
+            <div className="space-y-5">
+              <div className="glass-panel p-6">
+                <span className="rounded-full bg-orange-100 px-3 py-1 font-mono text-[11px] font-semibold uppercase text-orange-700">
+                  Postgraduate · Current
+                </span>
+                <h3 className="mt-3 font-display text-lg font-bold text-zinc-900">
+                  Master of Cyber Security
+                </h3>
+                <p className="text-xs font-medium text-orange-600">Deakin University · GIFT City Campus</p>
+                <p className="mt-2 text-sm text-zinc-600">
+                  Coursework &amp; projects spanning DevSecOps (Jenkins CI/CD), Analytics for Security &amp; Privacy, Web Security, and Network Defense.
+                </p>
+              </div>
+
+              <div className="glass-panel p-6">
+                <span className="rounded-full bg-zinc-100 px-3 py-1 font-mono text-[11px] font-semibold uppercase text-zinc-700">
+                  Undergraduate
+                </span>
+                <h3 className="mt-3 font-display text-lg font-bold text-zinc-900">
+                  Bachelor of Computer Applications (BCA)
+                </h3>
+                <p className="mt-2 text-sm text-zinc-600">
+                  Core foundation in software engineering, databases, object-oriented programming, and computer networks.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* CONTACT */}
+        <section id="contact" className="mx-auto max-w-6xl px-5 pb-20 pt-10 sm:px-8">
+          <div className="glass-panel grid gap-10 p-7 sm:p-10 lg:grid-cols-[1fr_0.95fr]">
+            <div>
+              <span className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-orange-600">
+                06 / Contact
+              </span>
+              <h2 className="mt-2 font-display text-3xl font-bold text-zinc-900 sm:text-4xl">
+                Let’s build something secure.
+              </h2>
+              <p className="mt-3 max-w-md text-[15px] text-zinc-600">
+                Open to cyber security collaborations, full-stack engineering roles, and CTF/security tooling projects.
+              </p>
+
+              <a
+                href={socialLinks.email}
+                className="mt-6 inline-flex items-center gap-2 rounded-full bg-orange-50 px-4 py-2.5 text-sm font-semibold text-orange-700 transition hover:bg-orange-100"
+              >
+                <AtSign size={16} /> rajpara2005@gmail.com <ArrowUpRight size={15} />
+              </a>
+
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a href={socialLinks.github} target="_blank" rel="noreferrer" className="btn-glass py-2 text-xs">
+                  <Github size={15} /> GitHub
+                </a>
+                <a href={socialLinks.linkedin} target="_blank" rel="noreferrer" className="btn-glass py-2 text-xs">
+                  <Linkedin size={15} /> LinkedIn
+                </a>
+                <a href={socialLinks.tryhackme} target="_blank" rel="noreferrer" className="btn-glass py-2 text-xs">
+                  <Shield size={15} /> TryHackMe
+                </a>
+              </div>
+            </div>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                setSent(true);
+              }}
+              className="space-y-4 rounded-2xl border border-orange-100 bg-white/80 p-5"
+            >
+              <div>
+                <label htmlFor="c-name" className="mb-1 block text-xs font-semibold text-zinc-700">
+                  Name
+                </label>
+                <input
+                  id="c-name"
+                  required
+                  placeholder="Your name"
+                  className="w-full rounded-xl border border-orange-200/80 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-orange-500"
+                />
+              </div>
+              <div>
+                <label htmlFor="c-email" className="mb-1 block text-xs font-semibold text-zinc-700">
+                  Email
+                </label>
+                <input
+                  id="c-email"
+                  required
+                  type="email"
+                  placeholder="you@example.com"
+                  className="w-full rounded-xl border border-orange-200/80 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-orange-500"
+                />
+              </div>
+              <div>
+                <label htmlFor="c-msg" className="mb-1 block text-xs font-semibold text-zinc-700">
+                  Message
+                </label>
+                <textarea
+                  id="c-msg"
+                  required
+                  rows={3}
+                  placeholder="What are we building?"
+                  className="w-full rounded-xl border border-orange-200/80 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-orange-500"
+                />
+              </div>
+              <button type="submit" className="btn-primary w-full">
+                {sent ? 'Message noted!' : 'Send message'} <ArrowRight size={15} />
+              </button>
+            </form>
+          </div>
+
+          <footer className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-orange-200/60 pt-6 text-xs text-zinc-500">
+            <span className="font-display font-semibold text-zinc-800">
+              Dhyey Rajpara · Built the way the contribution graph should be read: by what shipped.
+            </span>
+            <span className="font-mono text-orange-600">White &amp; Orange Glass UI</span>
+          </footer>
+        </section>
+      </main>
+    </div>
+  );
+}
+
+export default App;
