@@ -194,20 +194,20 @@ export default function App() {
                           type="button"
                           onMouseEnter={() => setActiveCap(idx)}
                           onFocus={() => setActiveCap(idx)}
-                          className={`relative rounded-full px-3.5 py-1.5 font-mono text-[11px] transition-colors ${
+                          className={`relative isolate rounded-full px-3.5 py-1.5 font-mono text-[11px] transition-colors ${
                             isCurrent
                               ? 'text-ivory'
-                              : 'border border-charcoal/12 bg-sand/70 text-charcoal/80 hover:border-charcoal/30'
+                              : 'border border-charcoal/15 bg-sand/85 text-charcoal/85 hover:border-charcoal/35'
                           }`}
                         >
                           {isCurrent && (
                             <motion.span
                               layoutId="hero-cap-pill"
                               transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                              className="absolute inset-0 -z-10 rounded-full bg-charcoal"
+                              className="absolute inset-0 z-0 rounded-full bg-charcoal"
                             />
                           )}
-                          {cap.name}
+                          <span className="relative z-10">{cap.name}</span>
                         </button>
                       );
                     })}
