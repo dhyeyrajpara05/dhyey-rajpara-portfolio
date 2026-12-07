@@ -12,6 +12,7 @@ import { useEffect, useState } from 'react';
 import { EditorialCursor } from './components/EditorialCursor';
 import { FloatingIDCard } from './components/FloatingIDCard';
 import { HowIWorkSection } from './components/HowIWorkSection';
+import { IntroBackground, useIntroPointer } from './components/IntroBackground';
 import { LoadingScreen } from './components/LoadingScreen';
 import { Navbar } from './components/Navbar';
 import { ProjectsSection } from './components/ProjectsSection';
@@ -64,6 +65,7 @@ export default function App() {
   const [loadingDone, setLoadingDone] = useState(false);
   const [showLoader, setShowLoader] = useState(true);
   const [activeCap, setActiveCap] = useState(0);
+  const introPointer = useIntroPointer();
 
   useEffect(() => {
     const t1 = window.setTimeout(() => setLoadingDone(true), 650);
@@ -88,13 +90,25 @@ export default function App() {
         {/* SECTION 1: INTRO / LANDING SCREEN */}
         <section
           id="intro"
-          className="relative flex min-h-screen flex-col items-center justify-center px-5 pt-16 text-center"
+          onMouseEnter={() => introPointer.setHovered(true)}
+          onMouseLeave={() => {
+            introPointer.setHovered(false);
+            introPointer.mouseX.set(0);
+            introPointer.mouseY.set(0);
+          }}
+          onMouseMove={introPointer.onMouseMove}
+          className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-5 pt-16 text-center"
         >
+          <IntroBackground
+            mouseX={introPointer.mouseX}
+            mouseY={introPointer.mouseY}
+            hovered={introPointer.hovered}
+          />
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-2xl"
+            className="relative z-10 max-w-2xl"
           >
             <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-sec-emerald">
               Portfolio · 2026
