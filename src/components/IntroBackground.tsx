@@ -3,21 +3,18 @@ import { useState, type MouseEvent } from 'react';
 
 interface ToolBadge {
   id: string;
-  top: string;
-  left: string;
+  pos: string;
   label: string;
-  category: 'cyber' | 'dev';
   bg: string;
   icon: JSX.Element;
 }
 
+/* Outer perimeter positions — well clear of inner GLASS_CARDS and center text */
 const TOOL_LOGOS: ToolBadge[] = [
   {
     id: 'kali',
-    top: '16%',
-    left: '9%',
+    pos: 'left-[4%] top-[15%]',
     label: 'Kali Linux',
-    category: 'cyber',
     bg: 'bg-pastel-green/95',
     icon: (
       <svg viewBox="0 0 24 24" className="h-4 w-4 text-sec-emerald" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -27,10 +24,8 @@ const TOOL_LOGOS: ToolBadge[] = [
   },
   {
     id: 'burp',
-    top: '18%',
-    left: '77%',
+    pos: 'right-[4%] top-[15%]',
     label: 'Burp Suite',
-    category: 'cyber',
     bg: 'bg-pastel-beige/95',
     icon: (
       <svg viewBox="0 0 24 24" className="h-4 w-4 text-amber-800" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -40,10 +35,8 @@ const TOOL_LOGOS: ToolBadge[] = [
   },
   {
     id: 'wireshark',
-    top: '48%',
-    left: '6%',
+    pos: 'left-[3%] top-[49%]',
     label: 'Wireshark',
-    category: 'cyber',
     bg: 'bg-pastel-blue/95',
     icon: (
       <svg viewBox="0 0 24 24" className="h-4 w-4 text-sec-slate" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -53,10 +46,8 @@ const TOOL_LOGOS: ToolBadge[] = [
   },
   {
     id: 'react',
-    top: '49%',
-    left: '81%',
+    pos: 'right-[3%] top-[49%]',
     label: 'React',
-    category: 'dev',
     bg: 'bg-pastel-blue/95',
     icon: (
       <svg viewBox="0 0 24 24" className="h-4 w-4 text-sky-700" fill="none" stroke="currentColor" strokeWidth="1.6">
@@ -69,10 +60,8 @@ const TOOL_LOGOS: ToolBadge[] = [
   },
   {
     id: 'typescript',
-    top: '77%',
-    left: '11%',
+    pos: 'left-[4%] bottom-[12%]',
     label: 'TypeScript',
-    category: 'dev',
     bg: 'bg-pastel-blue/90',
     icon: (
       <svg viewBox="0 0 24 24" className="h-4 w-4 text-blue-800" fill="currentColor">
@@ -83,10 +72,8 @@ const TOOL_LOGOS: ToolBadge[] = [
   },
   {
     id: 'docker',
-    top: '76%',
-    left: '77%',
+    pos: 'right-[4%] bottom-[12%]',
     label: 'Docker',
-    category: 'dev',
     bg: 'bg-pastel-green/90',
     icon: (
       <svg viewBox="0 0 24 24" className="h-4 w-4 text-sec-emerald" fill="none" stroke="currentColor" strokeWidth="1.7">
@@ -100,10 +87,11 @@ const TOOL_LOGOS: ToolBadge[] = [
   },
 ];
 
+/* Inner-mid corners — well separated from outer TOOL_LOGOS and center title */
 const GLASS_CARDS = [
   {
     id: 'c1',
-    pos: 'left-[21%] top-[22%]',
+    pos: 'left-[18%] top-[23%]',
     title: 'PT-GUI',
     sub: 'Tauri · Rust',
     tint: 'bg-pastel-green/85',
@@ -111,7 +99,7 @@ const GLASS_CARDS = [
   },
   {
     id: 'c2',
-    pos: 'right-[20%] top-[23%]',
+    pos: 'right-[18%] top-[23%]',
     title: 'EcoCypher',
     sub: '200+ Players',
     tint: 'bg-pastel-blue/85',
@@ -119,7 +107,7 @@ const GLASS_CARDS = [
   },
   {
     id: 'c3',
-    pos: 'left-[22%] bottom-[20%]',
+    pos: 'left-[19%] bottom-[22%]',
     title: 'DevSecOps',
     sub: 'Jenkins · SAST',
     tint: 'bg-pastel-beige/90',
@@ -127,7 +115,7 @@ const GLASS_CARDS = [
   },
   {
     id: 'c4',
-    pos: 'right-[21%] bottom-[19%]',
+    pos: 'right-[19%] bottom-[22%]',
     title: 'Deakin',
     sub: 'M.CyberSec',
     tint: 'bg-pastel-pink/85',
@@ -192,8 +180,8 @@ function FloatingCube3D({
 }
 
 /**
- * Optimized 3D interactive background for the Intro screen featuring
- * dual perspective grids, 3D gyroscope rings, 3D cubes, and cyber/dev tool logos.
+ * Optimized 3D interactive background for the Intro screen with non-overlapping
+ * tool badges, tilted 3D glass cards, 3D cubes, and gyroscope rings.
  */
 export function IntroBackground({
   mouseX,
@@ -211,10 +199,10 @@ export function IntroBackground({
 
   const tiltX = useTransform(smoothY, [-0.5, 0.5], [14, -14]);
   const tiltY = useTransform(smoothX, [-0.5, 0.5], [-16, 16]);
-  const shiftX = useTransform(smoothX, [-0.5, 0.5], [-26, 26]);
-  const shiftY = useTransform(smoothY, [-0.5, 0.5], [-20, 20]);
-  const deepShiftX = useTransform(smoothX, [-0.5, 0.5], [18, -18]);
-  const deepShiftY = useTransform(smoothY, [-0.5, 0.5], [16, -16]);
+  const shiftX = useTransform(smoothX, [-0.5, 0.5], [-20, 20]);
+  const shiftY = useTransform(smoothY, [-0.5, 0.5], [-16, 16]);
+  const deepShiftX = useTransform(smoothX, [-0.5, 0.5], [14, -14]);
+  const deepShiftY = useTransform(smoothY, [-0.5, 0.5], [12, -12]);
 
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -263,7 +251,7 @@ export function IntroBackground({
           style={{ rotateX: tiltX, rotateY: tiltY, transformStyle: 'preserve-3d' }}
           animate={{ scale: hovered ? 1.07 : 1 }}
           transition={{ type: 'spring', stiffness: 140, damping: 20 }}
-          className="relative flex h-[320px] w-[320px] items-center justify-center sm:h-[480px] sm:w-[480px]"
+          className="relative flex h-[320px] w-[320px] items-center justify-center sm:h-[460px] sm:w-[460px]"
         >
           <motion.div
             style={{ rotateX: 62 }}
@@ -288,16 +276,16 @@ export function IntroBackground({
       {/* Left & Right Floating 3D Cubes */}
       <motion.div
         style={{ x: shiftX, y: shiftY }}
-        className="absolute left-[12%] top-[34%] hidden md:block"
+        className="absolute left-[14%] top-[44%] hidden md:block"
       >
-        <FloatingCube3D hovered={hovered} size={80} tint="bg-pastel-green/70" duration={18} />
+        <FloatingCube3D hovered={hovered} size={74} tint="bg-pastel-green/70" duration={18} />
       </motion.div>
 
       <motion.div
         style={{ x: shiftX, y: shiftY }}
-        className="absolute right-[12%] top-[36%] hidden md:block"
+        className="absolute right-[14%] top-[44%] hidden md:block"
       >
-        <FloatingCube3D hovered={hovered} size={86} tint="bg-pastel-blue/70" duration={22} />
+        <FloatingCube3D hovered={hovered} size={78} tint="bg-pastel-blue/70" duration={22} />
       </motion.div>
 
       {/* Tilted 3D Glass Mini-Cards */}
@@ -325,13 +313,13 @@ export function IntroBackground({
         </div>
       ))}
 
-      {/* Cyber & Dev Tool Logo Badges */}
+      {/* Cyber & Dev Tool Logo Badges (outer perimeter, zero overlap) */}
       {TOOL_LOGOS.map((tool) => {
         const isActive = activeTool === tool.id;
         return (
           <motion.div
             key={tool.id}
-            style={{ top: tool.top, left: tool.left, x: shiftX, y: shiftY }}
+            style={{ x: shiftX, y: shiftY }}
             animate={{
               scale: isActive ? 1.14 : hovered ? 1.04 : 1,
               opacity: hovered ? 1 : 0.92,
@@ -339,7 +327,7 @@ export function IntroBackground({
             transition={{ type: 'spring', stiffness: 260, damping: 22 }}
             onMouseEnter={() => setActiveTool(tool.id)}
             onMouseLeave={() => setActiveTool(null)}
-            className={`pointer-events-auto hidden items-center gap-2 rounded-full border border-charcoal/25 px-3.5 py-1.5 font-mono text-[11px] font-medium text-charcoal shadow-card backdrop-blur-sm transition-colors hover:border-sec-emerald hover:text-sec-emerald md:absolute md:inline-flex ${tool.bg}`}
+            className={`pointer-events-auto hidden items-center gap-2 rounded-full border border-charcoal/25 px-3.5 py-1.5 font-mono text-[11px] font-medium text-charcoal shadow-card backdrop-blur-sm transition-colors hover:border-sec-emerald hover:text-sec-emerald md:absolute md:inline-flex ${tool.pos} ${tool.bg}`}
           >
             {tool.icon}
             <span>{tool.label}</span>

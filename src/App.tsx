@@ -5,6 +5,7 @@ import {
   Award,
   Github,
   GraduationCap,
+  Linkedin,
   Mail,
   ShieldCheck,
 } from 'lucide-react';
@@ -16,6 +17,9 @@ import { LoadingScreen } from './components/LoadingScreen';
 import { Navbar } from './components/Navbar';
 import { socialLinks } from './data/portfolio';
 
+const ExperienceSection = lazy(() =>
+  import('./components/ExperienceSection').then((m) => ({ default: m.ExperienceSection })),
+);
 const ProjectsSection = lazy(() =>
   import('./components/ProjectsSection').then((m) => ({ default: m.ProjectsSection })),
 );
@@ -250,6 +254,15 @@ export default function App() {
                     <Github className="h-4 w-4" />
                     GitHub
                   </a>
+                  <a
+                    href={socialLinks.linkedin}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn-editorial-outline"
+                  >
+                    <Linkedin className="h-4 w-4" />
+                    LinkedIn
+                  </a>
                 </div>
               </motion.div>
 
@@ -260,8 +273,9 @@ export default function App() {
           </div>
         </section>
 
-        {/* SECTION 3: SELECTED WORK & SECTION 4: HOW I WORK (lazy-loaded) */}
+        {/* WORK EXPERIENCE, SELECTED WORK & HOW I WORK (lazy-loaded) */}
         <Suspense fallback={null}>
+          <ExperienceSection />
           <ProjectsSection />
           <HowIWorkSection />
         </Suspense>
@@ -301,6 +315,16 @@ export default function App() {
                 >
                   <Github className="h-4 w-4" />
                   @dhyeyrajpara05
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+                <a
+                  href={socialLinks.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-editorial-outline"
+                >
+                  <Linkedin className="h-4 w-4" />
+                  LinkedIn
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
               </div>
@@ -358,13 +382,24 @@ export default function App() {
             <p className="font-serif text-lg font-semibold text-charcoal">
               Dhyey Rajpara
             </p>
-            <a
-              href={socialLinks.email}
-              className="mt-0.5 inline-flex items-center gap-1.5 font-mono text-xs text-sec-emerald transition hover:underline"
-            >
-              <Mail className="h-3.5 w-3.5" />
-              rajpara2005@gmail.com
-            </a>
+            <div className="mt-1 flex flex-wrap items-center gap-4 font-mono text-xs">
+              <a
+                href={socialLinks.email}
+                className="inline-flex items-center gap-1.5 text-sec-emerald transition hover:underline"
+              >
+                <Mail className="h-3.5 w-3.5" />
+                rajpara2005@gmail.com
+              </a>
+              <a
+                href={socialLinks.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 text-charcoal/80 transition hover:text-sec-emerald hover:underline"
+              >
+                <Linkedin className="h-3.5 w-3.5" />
+                LinkedIn
+              </a>
+            </div>
           </div>
 
           <div className="flex flex-col gap-1 text-left font-mono text-xs text-muted sm:text-right">
