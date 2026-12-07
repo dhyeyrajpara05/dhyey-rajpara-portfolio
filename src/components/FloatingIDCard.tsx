@@ -87,21 +87,14 @@ export function FloatingIDCard() {
                   transition={{ repeat: Infinity, duration: 3.4, ease: 'easeInOut' }}
                   className="pointer-events-none absolute inset-x-0 h-8 bg-gradient-to-b from-transparent via-emerald-300/25 to-transparent"
                 />
-                {/* Animated stylized portrait silhouette placeholder */}
-                <motion.svg
-                  viewBox="0 0 120 120"
-                  className="h-full w-full text-ivory/90"
+                {/* Portrait photo with subtle breathing animation */}
+                <motion.img
+                  src="./avatar.jpg"
+                  alt="Dhyey Rajpara"
+                  className="h-full w-full object-cover object-top"
                   animate={{ scale: [1, 1.03, 1] }}
                   transition={{ repeat: Infinity, duration: 4.5, ease: 'easeInOut' }}
-                  aria-label="Animated portrait placeholder"
-                >
-                  <circle cx="60" cy="42" r="19" fill="currentColor" opacity="0.92" />
-                  <path
-                    d="M25 112c2-21 16-34 35-34s33 13 35 34"
-                    fill="currentColor"
-                    opacity="0.88"
-                  />
-                </motion.svg>
+                />
                 <span className="absolute bottom-1.5 right-1.5 grid h-6 w-6 place-items-center rounded-full border border-ivory bg-sec-emerald text-ivory">
                   <ShieldCheck className="h-3.5 w-3.5" />
                 </span>
