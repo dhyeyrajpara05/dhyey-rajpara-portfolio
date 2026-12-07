@@ -1,59 +1,127 @@
 import { motion } from 'framer-motion';
 import {
+  Activity,
   Award,
+  BarChart3,
   Briefcase,
-  Check,
-  Copy,
+  Code2,
+  Cpu,
+  Database,
+  ExternalLink,
   FileText,
+  Flame,
+  GitBranch,
+  Globe,
   GraduationCap,
+  Laptop,
+  Lock,
   MapPin,
+  Network,
   Phone,
-  Printer,
+  Radar,
+  ScanSearch,
+  Server,
   Shield,
+  ShieldAlert,
+  Terminal,
+  TrendingUp,
+  Workflow,
 } from 'lucide-react';
-import { useState } from 'react';
+import type { ReactNode } from 'react';
 import { socialLinks } from '../data/portfolio';
 
-const TECHNICAL_SKILLS = [
+interface SkillEntry {
+  name: string;
+  icon: ReactNode;
+}
+
+interface SkillCategory {
+  group: string;
+  groupIcon: ReactNode;
+  skills: SkillEntry[];
+}
+
+const TECHNICAL_SKILLS: SkillCategory[] = [
   {
     group: 'Security',
-    items: 'Penetration testing, Metasploit, MsfVenom, Nmap, Burp Suite, OWASP Top 10, CTF design',
+    groupIcon: <Shield className="h-3.5 w-3.5" />,
+    skills: [
+      { name: 'Penetration testing', icon: <ShieldAlert className="h-3.5 w-3.5 text-sec-emerald" /> },
+      { name: 'Metasploit', icon: <Terminal className="h-3.5 w-3.5 text-rose-700" /> },
+      { name: 'MsfVenom', icon: <Cpu className="h-3.5 w-3.5 text-amber-700" /> },
+      { name: 'Nmap', icon: <Radar className="h-3.5 w-3.5 text-sky-700" /> },
+      { name: 'Burp Suite', icon: <Flame className="h-3.5 w-3.5 text-orange-600" /> },
+      { name: 'OWASP Top 10', icon: <Lock className="h-3.5 w-3.5 text-sec-emerald" /> },
+      { name: 'CTF design', icon: <Award className="h-3.5 w-3.5 text-indigo-700" /> },
+    ],
   },
   {
     group: 'DevSecOps',
-    items: 'Jenkins, CI/CD pipelines, SonarQube (SAST), Trivy, Prometheus, Git & GitHub',
+    groupIcon: <Workflow className="h-3.5 w-3.5" />,
+    skills: [
+      { name: 'Jenkins', icon: <Server className="h-3.5 w-3.5 text-rose-700" /> },
+      { name: 'CI/CD pipelines', icon: <Workflow className="h-3.5 w-3.5 text-sec-emerald" /> },
+      { name: 'SonarQube (SAST)', icon: <ScanSearch className="h-3.5 w-3.5 text-sky-700" /> },
+      { name: 'Trivy', icon: <Shield className="h-3.5 w-3.5 text-cyan-700" /> },
+      { name: 'Prometheus', icon: <Activity className="h-3.5 w-3.5 text-orange-600" /> },
+      { name: 'Git & GitHub', icon: <GitBranch className="h-3.5 w-3.5 text-charcoal" /> },
+    ],
   },
   {
     group: 'Programming',
-    items: 'Python, JavaScript, SQL, React, Node.js, Express, HTML/CSS',
+    groupIcon: <Code2 className="h-3.5 w-3.5" />,
+    skills: [
+      { name: 'Python', icon: <Code2 className="h-3.5 w-3.5 text-blue-700" /> },
+      { name: 'JavaScript', icon: <Code2 className="h-3.5 w-3.5 text-amber-600" /> },
+      { name: 'SQL', icon: <Database className="h-3.5 w-3.5 text-emerald-700" /> },
+      {
+        name: 'React',
+        icon: (
+          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-sky-600" fill="none" stroke="currentColor" strokeWidth="1.8">
+            <circle cx="12" cy="12" r="2" fill="currentColor" />
+            <ellipse cx="12" cy="12" rx="9" ry="3.8" />
+            <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(60 12 12)" />
+            <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(120 12 12)" />
+          </svg>
+        ),
+      },
+      { name: 'Node.js', icon: <Server className="h-3.5 w-3.5 text-green-700" /> },
+      { name: 'Express', icon: <Network className="h-3.5 w-3.5 text-charcoal" /> },
+      { name: 'HTML/CSS', icon: <Globe className="h-3.5 w-3.5 text-orange-600" /> },
+    ],
   },
   {
     group: 'Analytics',
-    items: 'Security analytics, predictive analytics',
+    groupIcon: <BarChart3 className="h-3.5 w-3.5" />,
+    skills: [
+      { name: 'Security analytics', icon: <BarChart3 className="h-3.5 w-3.5 text-sec-emerald" /> },
+      { name: 'Predictive analytics', icon: <TrendingUp className="h-3.5 w-3.5 text-sky-700" /> },
+    ],
   },
   {
     group: 'Platforms',
-    items: 'Kali Linux, Linux, Windows, VS Code, GitHub Pages',
+    groupIcon: <Laptop className="h-3.5 w-3.5" />,
+    skills: [
+      {
+        name: 'Kali Linux',
+        icon: (
+          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-sec-emerald" fill="none" stroke="currentColor" strokeWidth="1.8">
+            <path d="M4 17c4-2 6-6 7-11 2 4 5 7 9 8-4 1-6 4-7 7-1-3-4-4-9-4z" />
+          </svg>
+        ),
+      },
+      { name: 'Linux', icon: <Terminal className="h-3.5 w-3.5 text-charcoal" /> },
+      { name: 'Windows', icon: <Laptop className="h-3.5 w-3.5 text-blue-700" /> },
+      { name: 'VS Code', icon: <Code2 className="h-3.5 w-3.5 text-sky-600" /> },
+      { name: 'GitHub Pages', icon: <Globe className="h-3.5 w-3.5 text-charcoal" /> },
+    ],
   },
 ];
 
 /**
- * Full editorial Resume / CV section populated from Dhyey Rajpara's official resume,
- * with Save/Print PDF and Copy Email actions.
+ * Full editorial Resume / CV section with direct PDF view and icon-tagged technical skills.
  */
 export function ResumeSection() {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText('rajpara2005@gmail.com');
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    } catch {
-      window.location.href = socialLinks.email;
-    }
-  };
-
   return (
     <section id="resume" className="py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
@@ -67,16 +135,16 @@ export function ResumeSection() {
             </h2>
           </div>
 
-          <div className="flex flex-wrap gap-3">
-            <button type="button" onClick={() => window.print()} className="btn-editorial">
-              <Printer className="h-4 w-4" />
-              Save / Print PDF
-            </button>
-            <button type="button" onClick={handleCopyEmail} className="btn-editorial-outline">
-              {copied ? <Check className="h-4 w-4 text-sec-emerald" /> : <Copy className="h-4 w-4" />}
-              {copied ? 'Email Copied' : 'Copy Email'}
-            </button>
-          </div>
+          <a
+            href="./Dhyey_Rajpara_Resume.pdf"
+            target="_blank"
+            rel="noreferrer"
+            className="btn-editorial self-start md:self-auto"
+          >
+            <FileText className="h-4 w-4" />
+            View Resume
+            <ExternalLink className="h-3.5 w-3.5" />
+          </a>
         </div>
 
         <motion.div
@@ -232,25 +300,33 @@ export function ResumeSection() {
             </div>
           </div>
 
-          {/* Technical Skills Table */}
+          {/* Technical Skills Cards with Specific Tool Logos */}
           <div className="mt-8 border-t border-charcoal/10 pt-6">
             <p className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-sec-emerald">
               <Shield className="h-3.5 w-3.5" />
               Technical Skills
             </p>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-              {TECHNICAL_SKILLS.map((skill) => (
+            <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {TECHNICAL_SKILLS.map((category) => (
                 <div
-                  key={skill.group}
-                  className="rounded-2xl border border-charcoal/10 bg-sand/45 p-4"
+                  key={category.group}
+                  className="rounded-2xl border border-charcoal/10 bg-sand/45 p-5"
                 >
-                  <p className="flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-sec-emerald">
-                    <FileText className="h-3 w-3" />
-                    {skill.group}
+                  <p className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-sec-emerald">
+                    {category.groupIcon}
+                    {category.group}
                   </p>
-                  <p className="mt-2 text-xs leading-relaxed text-charcoal/80">
-                    {skill.items}
-                  </p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {category.skills.map((skill) => (
+                      <span
+                        key={skill.name}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-charcoal/12 bg-ivory px-3 py-1 text-xs font-medium text-charcoal shadow-sm"
+                      >
+                        {skill.icon}
+                        <span>{skill.name}</span>
+                      </span>
+                    ))}
+                  </div>
                 </div>
               ))}
             </div>
