@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import {
   ArrowDown,
   ArrowUpRight,
@@ -8,15 +8,20 @@ import {
   Mail,
   ShieldCheck,
 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { EditorialCursor } from './components/EditorialCursor';
 import { FloatingIDCard } from './components/FloatingIDCard';
-import { HowIWorkSection } from './components/HowIWorkSection';
 import { IntroBackground, useIntroPointer } from './components/IntroBackground';
 import { LoadingScreen } from './components/LoadingScreen';
 import { Navbar } from './components/Navbar';
-import { ProjectsSection } from './components/ProjectsSection';
 import { socialLinks } from './data/portfolio';
+
+const ProjectsSection = lazy(() =>
+  import('./components/ProjectsSection').then((m) => ({ default: m.ProjectsSection })),
+);
+const HowIWorkSection = lazy(() =>
+  import('./components/HowIWorkSection').then((m) => ({ default: m.HowIWorkSection })),
+);
 
 const QR_PATTERN = [
   '11111110101111111',
@@ -77,7 +82,8 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-ivory text-charcoal">
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen overflow-x-clip bg-ivory text-charcoal">
       <EditorialCursor />
 
       <AnimatePresence>
@@ -254,11 +260,11 @@ export default function App() {
           </div>
         </section>
 
-        {/* SECTION 3: SELECTED WORK */}
-        <ProjectsSection />
-
-        {/* SECTION 4: HOW I WORK */}
-        <HowIWorkSection />
+        {/* SECTION 3: SELECTED WORK & SECTION 4: HOW I WORK (lazy-loaded) */}
+        <Suspense fallback={null}>
+          <ProjectsSection />
+          <HowIWorkSection />
+        </Suspense>
 
         {/* SECTION 5: CONTACT / FINAL CTA */}
         <section id="contact" className="py-24 sm:py-32">
@@ -374,5 +380,6 @@ export default function App() {
         </div>
       </footer>
     </div>
+    </MotionConfig>
   );
 }

@@ -1,43 +1,133 @@
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { useState, type MouseEvent } from 'react';
 
-const NODES = [
-  { id: 'n1', top: '16%', left: '9%', label: '0x01 · AUTH', bg: 'bg-pastel-green/95' },
-  { id: 'n2', top: '19%', left: '78%', label: '0x02 · TLS 1.3', bg: 'bg-pastel-blue/95' },
-  { id: 'n3', top: '77%', left: '11%', label: '0x03 · CTF-CORE', bg: 'bg-pastel-pink/95' },
-  { id: 'n4', top: '75%', left: '77%', label: '0x04 · DEVSECOPS', bg: 'bg-pastel-beige/95' },
-  { id: 'n5', top: '48%', left: '6%', label: '0x05 · ZERO-TRUST', bg: 'bg-pastel-blue/90' },
-  { id: 'n6', top: '50%', left: '82%', label: '0x06 · HARDENED', bg: 'bg-pastel-green/90' },
+interface ToolBadge {
+  id: string;
+  top: string;
+  left: string;
+  label: string;
+  category: 'cyber' | 'dev';
+  bg: string;
+  icon: JSX.Element;
+}
+
+const TOOL_LOGOS: ToolBadge[] = [
+  {
+    id: 'kali',
+    top: '16%',
+    left: '9%',
+    label: 'Kali Linux',
+    category: 'cyber',
+    bg: 'bg-pastel-green/95',
+    icon: (
+      <svg viewBox="0 0 24 24" className="h-4 w-4 text-sec-emerald" fill="none" stroke="currentColor" strokeWidth="1.8">
+        <path d="M4 17c4-2 6-6 7-11 2 4 5 7 9 8-4 1-6 4-7 7-1-3-4-4-9-4z" />
+      </svg>
+    ),
+  },
+  {
+    id: 'burp',
+    top: '18%',
+    left: '77%',
+    label: 'Burp Suite',
+    category: 'cyber',
+    bg: 'bg-pastel-beige/95',
+    icon: (
+      <svg viewBox="0 0 24 24" className="h-4 w-4 text-amber-800" fill="none" stroke="currentColor" strokeWidth="1.8">
+        <path d="M12 3v5l4 3-4 3v7M8 8l-3 4 3 4" />
+      </svg>
+    ),
+  },
+  {
+    id: 'wireshark',
+    top: '48%',
+    left: '6%',
+    label: 'Wireshark',
+    category: 'cyber',
+    bg: 'bg-pastel-blue/95',
+    icon: (
+      <svg viewBox="0 0 24 24" className="h-4 w-4 text-sec-slate" fill="none" stroke="currentColor" strokeWidth="1.8">
+        <path d="M3 16c4 0 5-10 10-10-1 4 1 8 8 10H3z" />
+      </svg>
+    ),
+  },
+  {
+    id: 'react',
+    top: '49%',
+    left: '81%',
+    label: 'React',
+    category: 'dev',
+    bg: 'bg-pastel-blue/95',
+    icon: (
+      <svg viewBox="0 0 24 24" className="h-4 w-4 text-sky-700" fill="none" stroke="currentColor" strokeWidth="1.6">
+        <circle cx="12" cy="12" r="2" fill="currentColor" />
+        <ellipse cx="12" cy="12" rx="9" ry="3.8" />
+        <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(60 12 12)" />
+        <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(120 12 12)" />
+      </svg>
+    ),
+  },
+  {
+    id: 'typescript',
+    top: '77%',
+    left: '11%',
+    label: 'TypeScript',
+    category: 'dev',
+    bg: 'bg-pastel-blue/90',
+    icon: (
+      <svg viewBox="0 0 24 24" className="h-4 w-4 text-blue-800" fill="currentColor">
+        <rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" strokeWidth="1.7" />
+        <text x="12" y="16" textAnchor="middle" fontSize="9" fontWeight="700" fontFamily="monospace">TS</text>
+      </svg>
+    ),
+  },
+  {
+    id: 'docker',
+    top: '76%',
+    left: '77%',
+    label: 'Docker',
+    category: 'dev',
+    bg: 'bg-pastel-green/90',
+    icon: (
+      <svg viewBox="0 0 24 24" className="h-4 w-4 text-sec-emerald" fill="none" stroke="currentColor" strokeWidth="1.7">
+        <path d="M4 13h16c-.5 4-3.5 6-8 6-4.5 0-7.5-2-8-6z" />
+        <rect x="6" y="9" width="3" height="3" />
+        <rect x="10" y="9" width="3" height="3" />
+        <rect x="14" y="9" width="3" height="3" />
+        <rect x="10" y="5" width="3" height="3" />
+      </svg>
+    ),
+  },
 ];
 
 const GLASS_CARDS = [
   {
     id: 'c1',
-    pos: 'left-[20%] top-[20%]',
+    pos: 'left-[21%] top-[22%]',
     title: 'PT-GUI',
-    sub: 'Hardhat · Tauri',
+    sub: 'Tauri · Rust',
     tint: 'bg-pastel-green/85',
-    rotate: -8,
+    rotate: -7,
   },
   {
     id: 'c2',
-    pos: 'right-[19%] top-[22%]',
+    pos: 'right-[20%] top-[23%]',
     title: 'EcoCypher',
     sub: '200+ Players',
     tint: 'bg-pastel-blue/85',
-    rotate: 7,
-  },
-  {
-    id: 'c3',
-    pos: 'left-[22%] bottom-[19%]',
-    title: '64+ Tests',
-    sub: 'Vitest · SAST',
-    tint: 'bg-pastel-beige/90',
     rotate: 6,
   },
   {
+    id: 'c3',
+    pos: 'left-[22%] bottom-[20%]',
+    title: 'DevSecOps',
+    sub: 'Jenkins · SAST',
+    tint: 'bg-pastel-beige/90',
+    rotate: 5,
+  },
+  {
     id: 'c4',
-    pos: 'right-[21%] bottom-[18%]',
+    pos: 'right-[21%] bottom-[19%]',
     title: 'Deakin',
     sub: 'M.CyberSec',
     tint: 'bg-pastel-pink/85',
@@ -56,7 +146,7 @@ function FloatingCube3D({
   tint: string;
   duration: number;
 }) {
-  const half = (hovered ? size * 1.2 : size) / 2;
+  const half = (hovered ? size * 1.18 : size) / 2;
   const faceTransforms = [
     `rotateY(0deg) translateZ(${half}px)`,
     `rotateY(180deg) translateZ(${half}px)`,
@@ -82,6 +172,7 @@ function FloatingCube3D({
           width: size,
           height: size,
           transformStyle: 'preserve-3d',
+          willChange: 'transform',
         }}
         className="relative"
       >
@@ -92,7 +183,7 @@ function FloatingCube3D({
               transform: t,
               transition: 'transform 350ms cubic-bezier(0.22, 1, 0.36, 1)',
             }}
-            className={`absolute inset-0 rounded-xl border-2 border-charcoal/45 ${tint} shadow-card backdrop-blur-[2px]`}
+            className={`absolute inset-0 rounded-xl border-2 border-charcoal/40 ${tint} shadow-card`}
           />
         ))}
       </motion.div>
@@ -100,34 +191,9 @@ function FloatingCube3D({
   );
 }
 
-function FloatingDiamond3D({ hovered }: { hovered: boolean }) {
-  return (
-    <div style={{ perspective: 700 }}>
-      <motion.div
-        animate={{
-          rotateY: [0, 360],
-          rotateZ: 45,
-          scale: hovered ? 1.2 : 1,
-        }}
-        transition={{
-          rotateY: { repeat: Infinity, duration: hovered ? 6 : 12, ease: 'linear' },
-          scale: { duration: 0.3 },
-        }}
-        style={{ transformStyle: 'preserve-3d' }}
-        className="relative h-14 w-14"
-      >
-        <div className="absolute inset-0 rounded-lg border-2 border-sec-emerald/60 bg-pastel-green/75 shadow-card" />
-        <div
-          style={{ transform: 'rotateY(90deg)' }}
-          className="absolute inset-0 rounded-lg border-2 border-charcoal/45 bg-pastel-blue/70 shadow-card"
-        />
-      </motion.div>
-    </div>
-  );
-}
-
 /**
- * Rich 3D interactive background for the Intro screen with proper preserve-3d isolation.
+ * Optimized 3D interactive background for the Intro screen featuring
+ * dual perspective grids, 3D gyroscope rings, 3D cubes, and cyber/dev tool logos.
  */
 export function IntroBackground({
   mouseX,
@@ -138,72 +204,72 @@ export function IntroBackground({
   mouseY: ReturnType<typeof useMotionValue<number>>;
   hovered: boolean;
 }) {
-  const [activeNode, setActiveNode] = useState<string | null>(null);
+  const [activeTool, setActiveTool] = useState<string | null>(null);
 
   const smoothX = useSpring(mouseX, { stiffness: 150, damping: 24 });
   const smoothY = useSpring(mouseY, { stiffness: 150, damping: 24 });
 
-  const tiltX = useTransform(smoothY, [-0.5, 0.5], [16, -16]);
-  const tiltY = useTransform(smoothX, [-0.5, 0.5], [-18, 18]);
-  const shiftX = useTransform(smoothX, [-0.5, 0.5], [-28, 28]);
-  const shiftY = useTransform(smoothY, [-0.5, 0.5], [-22, 22]);
-  const deepShiftX = useTransform(smoothX, [-0.5, 0.5], [22, -22]);
-  const deepShiftY = useTransform(smoothY, [-0.5, 0.5], [18, -18]);
+  const tiltX = useTransform(smoothY, [-0.5, 0.5], [14, -14]);
+  const tiltY = useTransform(smoothX, [-0.5, 0.5], [-16, 16]);
+  const shiftX = useTransform(smoothX, [-0.5, 0.5], [-26, 26]);
+  const shiftY = useTransform(smoothY, [-0.5, 0.5], [-20, 20]);
+  const deepShiftX = useTransform(smoothX, [-0.5, 0.5], [18, -18]);
+  const deepShiftY = useTransform(smoothY, [-0.5, 0.5], [16, -16]);
 
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
       {/* Top 3D Perspective Ceiling Grid */}
-      <div style={{ perspective: 900 }} className="absolute -top-32 left-[-15%] right-[-15%] h-[360px]">
+      <div style={{ perspective: 900 }} className="absolute -top-32 left-[-15%] right-[-15%] h-[340px]">
         <motion.div
           style={{
             rotateX: -68,
             y: deepShiftY,
             backgroundImage:
-              'linear-gradient(to right, rgba(28, 27, 24, 0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(28, 27, 24, 0.14) 1px, transparent 1px)',
+              'linear-gradient(to right, rgba(28, 27, 24, 0.1) 1px, transparent 1px), linear-gradient(to bottom, rgba(28, 27, 24, 0.1) 1px, transparent 1px)',
             backgroundSize: '52px 52px',
             maskImage: 'radial-gradient(ellipse at center, black 25%, transparent 78%)',
             WebkitMaskImage: 'radial-gradient(ellipse at center, black 25%, transparent 78%)',
           }}
-          animate={{ opacity: hovered ? 0.9 : 0.55 }}
+          animate={{ opacity: hovered ? 0.85 : 0.5 }}
           transition={{ duration: 0.35 }}
           className="h-full w-full"
         />
       </div>
 
       {/* Bottom 3D Perspective Floor Grid */}
-      <div style={{ perspective: 900 }} className="absolute -bottom-36 left-[-15%] right-[-15%] h-[420px]">
+      <div style={{ perspective: 900 }} className="absolute -bottom-36 left-[-15%] right-[-15%] h-[400px]">
         <motion.div
           style={{
             rotateX: 68,
             y: shiftY,
             backgroundImage:
-              'linear-gradient(to right, rgba(28, 27, 24, 0.18) 1px, transparent 1px), linear-gradient(to bottom, rgba(28, 27, 24, 0.18) 1px, transparent 1px)',
+              'linear-gradient(to right, rgba(28, 27, 24, 0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(28, 27, 24, 0.16) 1px, transparent 1px)',
             backgroundSize: '52px 52px',
             maskImage: 'radial-gradient(ellipse at center, black 30%, transparent 78%)',
             WebkitMaskImage: 'radial-gradient(ellipse at center, black 30%, transparent 78%)',
           }}
-          animate={{ opacity: hovered ? 1 : 0.7 }}
+          animate={{ opacity: hovered ? 0.95 : 0.65 }}
           transition={{ duration: 0.35 }}
           className="h-full w-full"
         />
       </div>
 
-      {/* Centered 3D Gyroscope Rings + Orbiting Satellites */}
+      {/* Centered 3D Gyroscope Rings */}
       <div
         style={{ perspective: 1100 }}
         className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
       >
         <motion.div
           style={{ rotateX: tiltX, rotateY: tiltY, transformStyle: 'preserve-3d' }}
-          animate={{ scale: hovered ? 1.08 : 1 }}
+          animate={{ scale: hovered ? 1.07 : 1 }}
           transition={{ type: 'spring', stiffness: 140, damping: 20 }}
-          className="relative flex h-[340px] w-[340px] items-center justify-center sm:h-[500px] sm:w-[500px]"
+          className="relative flex h-[320px] w-[320px] items-center justify-center sm:h-[480px] sm:w-[480px]"
         >
           <motion.div
             style={{ rotateX: 62 }}
             animate={{ rotate: 360 }}
-            transition={{ repeat: Infinity, duration: hovered ? 12 : 26, ease: 'linear' }}
-            className="absolute inset-0 rounded-full border-2 border-dashed border-sec-emerald/45"
+            transition={{ repeat: Infinity, duration: hovered ? 14 : 26, ease: 'linear' }}
+            className="absolute inset-0 rounded-full border-2 border-dashed border-sec-emerald/40"
           >
             <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-sec-emerald shadow-sm" />
           </motion.div>
@@ -211,18 +277,11 @@ export function IntroBackground({
           <motion.div
             style={{ rotateY: 58 }}
             animate={{ rotate: -360 }}
-            transition={{ repeat: Infinity, duration: hovered ? 16 : 32, ease: 'linear' }}
-            className="absolute inset-8 rounded-full border-2 border-charcoal/30"
+            transition={{ repeat: Infinity, duration: hovered ? 18 : 32, ease: 'linear' }}
+            className="absolute inset-8 rounded-full border-2 border-charcoal/25"
           >
             <span className="absolute -bottom-1.5 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-charcoal" />
           </motion.div>
-
-          <motion.div
-            style={{ rotateX: -54, rotateY: 24 }}
-            animate={{ rotate: 360 }}
-            transition={{ repeat: Infinity, duration: hovered ? 20 : 38, ease: 'linear' }}
-            className="absolute inset-16 rounded-full border border-dotted border-sec-slate/45"
-          />
         </motion.div>
       </div>
 
@@ -231,42 +290,17 @@ export function IntroBackground({
         style={{ x: shiftX, y: shiftY }}
         className="absolute left-[12%] top-[34%] hidden md:block"
       >
-        <FloatingCube3D
-          hovered={hovered}
-          size={86}
-          tint="bg-pastel-green/70"
-          duration={16}
-        />
+        <FloatingCube3D hovered={hovered} size={80} tint="bg-pastel-green/70" duration={18} />
       </motion.div>
 
       <motion.div
         style={{ x: shiftX, y: shiftY }}
         className="absolute right-[12%] top-[36%] hidden md:block"
       >
-        <FloatingCube3D
-          hovered={hovered}
-          size={92}
-          tint="bg-pastel-blue/70"
-          duration={20}
-        />
+        <FloatingCube3D hovered={hovered} size={86} tint="bg-pastel-blue/70" duration={22} />
       </motion.div>
 
-      {/* Extra Floating 3D Diamonds */}
-      <motion.div
-        style={{ x: deepShiftX, y: deepShiftY }}
-        className="absolute left-[14%] bottom-[26%] hidden lg:block"
-      >
-        <FloatingDiamond3D hovered={hovered} />
-      </motion.div>
-
-      <motion.div
-        style={{ x: deepShiftX, y: deepShiftY }}
-        className="absolute right-[14%] top-[25%] hidden lg:block"
-      >
-        <FloatingDiamond3D hovered={hovered} />
-      </motion.div>
-
-      {/* Tilted 3D Editorial Glass Mini-Cards */}
+      {/* Tilted 3D Glass Mini-Cards */}
       {GLASS_CARDS.map((card) => (
         <div key={card.id} style={{ perspective: 800 }} className={`absolute hidden lg:block ${card.pos}`}>
           <motion.div
@@ -277,9 +311,9 @@ export function IntroBackground({
               rotateY: tiltY,
               rotateZ: card.rotate,
             }}
-            animate={{ scale: hovered ? 1.07 : 1 }}
+            animate={{ scale: hovered ? 1.06 : 1 }}
             transition={{ type: 'spring', stiffness: 180, damping: 20 }}
-            className={`pointer-events-auto rounded-2xl border border-charcoal/25 px-4 py-2.5 shadow-card backdrop-blur-md transition-transform hover:scale-110 ${card.tint}`}
+            className={`pointer-events-auto rounded-2xl border border-charcoal/25 px-4 py-2.5 shadow-card backdrop-blur-sm transition-transform hover:scale-110 ${card.tint}`}
           >
             <p className="font-serif text-base font-semibold leading-none text-charcoal">
               {card.title}
@@ -291,24 +325,24 @@ export function IntroBackground({
         </div>
       ))}
 
-      {/* Hoverable Coordinate Chips */}
-      {NODES.map((node) => {
-        const isNodeActive = activeNode === node.id;
+      {/* Cyber & Dev Tool Logo Badges */}
+      {TOOL_LOGOS.map((tool) => {
+        const isActive = activeTool === tool.id;
         return (
           <motion.div
-            key={node.id}
-            style={{ top: node.top, left: node.left, x: shiftX, y: shiftY }}
+            key={tool.id}
+            style={{ top: tool.top, left: tool.left, x: shiftX, y: shiftY }}
             animate={{
-              scale: isNodeActive ? 1.14 : hovered ? 1.04 : 1,
-              opacity: hovered ? 1 : 0.9,
+              scale: isActive ? 1.14 : hovered ? 1.04 : 1,
+              opacity: hovered ? 1 : 0.92,
             }}
             transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-            onMouseEnter={() => setActiveNode(node.id)}
-            onMouseLeave={() => setActiveNode(null)}
-            className={`pointer-events-auto hidden items-center gap-2 rounded-full border border-charcoal/30 px-3.5 py-1.5 font-mono text-[10px] font-medium tracking-wider text-charcoal shadow-card backdrop-blur-sm transition-colors hover:border-sec-emerald hover:text-sec-emerald md:absolute md:inline-flex ${node.bg}`}
+            onMouseEnter={() => setActiveTool(tool.id)}
+            onMouseLeave={() => setActiveTool(null)}
+            className={`pointer-events-auto hidden items-center gap-2 rounded-full border border-charcoal/25 px-3.5 py-1.5 font-mono text-[11px] font-medium text-charcoal shadow-card backdrop-blur-sm transition-colors hover:border-sec-emerald hover:text-sec-emerald md:absolute md:inline-flex ${tool.bg}`}
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-sec-emerald" />
-            {node.label}
+            {tool.icon}
+            <span>{tool.label}</span>
           </motion.div>
         );
       })}

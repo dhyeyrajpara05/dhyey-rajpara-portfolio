@@ -54,9 +54,9 @@ export function Navbar() {
       >
         <a
           href="#intro"
-          className="pl-1 font-script text-2xl text-charcoal transition-opacity hover:opacity-75"
+          className="pl-1 font-script text-xl text-charcoal transition-opacity hover:opacity-75 sm:text-2xl"
         >
-          Dhyey
+          Dhyey Rajpara
         </a>
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Primary navigation">
