@@ -2,10 +2,47 @@ import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { useState, type MouseEvent } from 'react';
 
 const NODES = [
-  { id: 'n1', top: '20%', left: '11%', label: '0x01 · AUTH', bg: 'bg-pastel-green/90' },
-  { id: 'n2', top: '22%', left: '77%', label: '0x02 · TLS 1.3', bg: 'bg-pastel-blue/90' },
-  { id: 'n3', top: '73%', left: '14%', label: '0x03 · CTF-CORE', bg: 'bg-pastel-pink/90' },
-  { id: 'n4', top: '71%', left: '76%', label: '0x04 · DEVSECOPS', bg: 'bg-pastel-beige/95' },
+  { id: 'n1', top: '16%', left: '9%', label: '0x01 · AUTH', bg: 'bg-pastel-green/95' },
+  { id: 'n2', top: '19%', left: '78%', label: '0x02 · TLS 1.3', bg: 'bg-pastel-blue/95' },
+  { id: 'n3', top: '77%', left: '11%', label: '0x03 · CTF-CORE', bg: 'bg-pastel-pink/95' },
+  { id: 'n4', top: '75%', left: '77%', label: '0x04 · DEVSECOPS', bg: 'bg-pastel-beige/95' },
+  { id: 'n5', top: '48%', left: '6%', label: '0x05 · ZERO-TRUST', bg: 'bg-pastel-blue/90' },
+  { id: 'n6', top: '50%', left: '82%', label: '0x06 · HARDENED', bg: 'bg-pastel-green/90' },
+];
+
+const GLASS_CARDS = [
+  {
+    id: 'c1',
+    pos: 'left-[22%] top-[20%]',
+    title: 'PT-GUI',
+    sub: 'Hardhat · Tauri',
+    tint: 'bg-pastel-green/75',
+    rotate: -8,
+  },
+  {
+    id: 'c2',
+    pos: 'right-[21%] top-[23%]',
+    title: 'EcoCypher',
+    sub: '200+ Players',
+    tint: 'bg-pastel-blue/75',
+    rotate: 7,
+  },
+  {
+    id: 'c3',
+    pos: 'left-[24%] bottom-[20%]',
+    title: '64+ Tests',
+    sub: 'Vitest · SAST',
+    tint: 'bg-pastel-beige/80',
+    rotate: 6,
+  },
+  {
+    id: 'c4',
+    pos: 'right-[23%] bottom-[19%]',
+    title: 'Deakin',
+    sub: 'M.CyberSec',
+    tint: 'bg-pastel-pink/75',
+    rotate: -6,
+  },
 ];
 
 function FloatingCube3D({
@@ -19,7 +56,7 @@ function FloatingCube3D({
   tint: string;
   duration: number;
 }) {
-  const half = (hovered ? size * 1.18 : size) / 2;
+  const half = (hovered ? size * 1.2 : size) / 2;
   const faceTransforms = [
     `rotateY(0deg) translateZ(${half}px)`,
     `rotateY(180deg) translateZ(${half}px)`,
@@ -54,17 +91,41 @@ function FloatingCube3D({
             transform: t,
             transition: 'transform 350ms cubic-bezier(0.22, 1, 0.36, 1)',
           }}
-          className={`absolute inset-0 rounded-xl border border-charcoal/30 ${tint} shadow-sm backdrop-blur-[2px]`}
+          className={`absolute inset-0 rounded-xl border border-charcoal/35 ${tint} shadow-sm backdrop-blur-[2px]`}
         />
       ))}
     </motion.div>
   );
 }
 
+function FloatingDiamond3D({ hovered }: { hovered: boolean }) {
+  return (
+    <motion.div
+      animate={{
+        rotateY: [0, 360],
+        rotateZ: [45, 45],
+        scale: hovered ? 1.18 : 1,
+      }}
+      transition={{
+        rotateY: { repeat: Infinity, duration: hovered ? 6 : 12, ease: 'linear' },
+        scale: { duration: 0.3 },
+      }}
+      style={{ transformStyle: 'preserve-3d' }}
+      className="relative h-14 w-14"
+    >
+      <div className="absolute inset-0 rounded-lg border-2 border-sec-emerald/45 bg-pastel-green/60 shadow-card" />
+      <div
+        style={{ transform: 'rotateY(90deg)' }}
+        className="absolute inset-0 rounded-lg border-2 border-charcoal/35 bg-pastel-blue/55 shadow-card"
+      />
+    </motion.div>
+  );
+}
+
 /**
- * Visible 3D interactive background for the Intro screen:
- * perspective floor grid, 3D tilted gyroscope rings, two floating 3D glass cubes,
- * and hover-reactive coordinate chips.
+ * Rich 3D interactive background for the Intro screen:
+ * dual perspective grids, 3D gyroscope rings with orbiting markers,
+ * 4 floating 3D cubes/diamonds, tilted 3D glass cards, and hoverable coordinate chips.
  */
 export function IntroBackground({
   mouseX,
@@ -80,10 +141,12 @@ export function IntroBackground({
   const smoothX = useSpring(mouseX, { stiffness: 150, damping: 24 });
   const smoothY = useSpring(mouseY, { stiffness: 150, damping: 24 });
 
-  const tiltX = useTransform(smoothY, [-0.5, 0.5], [14, -14]);
-  const tiltY = useTransform(smoothX, [-0.5, 0.5], [-16, 16]);
-  const shiftX = useTransform(smoothX, [-0.5, 0.5], [-28, 28]);
-  const shiftY = useTransform(smoothY, [-0.5, 0.5], [-22, 22]);
+  const tiltX = useTransform(smoothY, [-0.5, 0.5], [16, -16]);
+  const tiltY = useTransform(smoothX, [-0.5, 0.5], [-18, 18]);
+  const shiftX = useTransform(smoothX, [-0.5, 0.5], [-30, 30]);
+  const shiftY = useTransform(smoothY, [-0.5, 0.5], [-24, 24]);
+  const deepShiftX = useTransform(smoothX, [-0.5, 0.5], [22, -22]);
+  const deepShiftY = useTransform(smoothY, [-0.5, 0.5], [18, -18]);
 
   return (
     <div
@@ -91,70 +154,137 @@ export function IntroBackground({
       style={{ perspective: 1100 }}
       className="pointer-events-none absolute inset-0 overflow-hidden"
     >
-      {/* Subtle 3D Perspective Floor Grid */}
+      {/* Top 3D Perspective Ceiling Grid */}
+      <motion.div
+        style={{
+          rotateX: -68,
+          y: deepShiftY,
+          backgroundImage:
+            'linear-gradient(to right, rgba(28, 27, 24, 0.1) 1px, transparent 1px), linear-gradient(to bottom, rgba(28, 27, 24, 0.1) 1px, transparent 1px)',
+          backgroundSize: '52px 52px',
+          maskImage: 'radial-gradient(ellipse at center, black 20%, transparent 75%)',
+          WebkitMaskImage: 'radial-gradient(ellipse at center, black 20%, transparent 75%)',
+        }}
+        animate={{ opacity: hovered ? 0.85 : 0.45 }}
+        transition={{ duration: 0.35 }}
+        className="absolute -top-36 left-[-15%] right-[-15%] h-[360px]"
+      />
+
+      {/* Bottom 3D Perspective Floor Grid */}
       <motion.div
         style={{
           rotateX: 68,
           y: shiftY,
           backgroundImage:
-            'linear-gradient(to right, rgba(28, 27, 24, 0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(28, 27, 24, 0.14) 1px, transparent 1px)',
+            'linear-gradient(to right, rgba(28, 27, 24, 0.15) 1px, transparent 1px), linear-gradient(to bottom, rgba(28, 27, 24, 0.15) 1px, transparent 1px)',
           backgroundSize: '52px 52px',
           maskImage: 'radial-gradient(ellipse at center, black 30%, transparent 78%)',
           WebkitMaskImage: 'radial-gradient(ellipse at center, black 30%, transparent 78%)',
         }}
-        animate={{ opacity: hovered ? 0.95 : 0.6 }}
+        animate={{ opacity: hovered ? 0.95 : 0.65 }}
         transition={{ duration: 0.35 }}
         className="absolute -bottom-36 left-[-15%] right-[-15%] h-[420px]"
       />
 
-      {/* Centered 3D Gyroscope Rings */}
+      {/* Centered 3D Gyroscope Rings + Orbiting Satellites */}
       <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
         <motion.div
           style={{ rotateX: tiltX, rotateY: tiltY, transformStyle: 'preserve-3d' }}
-          animate={{ scale: hovered ? 1.07 : 1 }}
+          animate={{ scale: hovered ? 1.08 : 1 }}
           transition={{ type: 'spring', stiffness: 140, damping: 20 }}
-          className="relative flex h-[340px] w-[340px] items-center justify-center sm:h-[470px] sm:w-[470px]"
+          className="relative flex h-[340px] w-[340px] items-center justify-center sm:h-[500px] sm:w-[500px]"
         >
           <motion.div
             animate={{ rotate: 360 }}
-            transition={{ repeat: Infinity, duration: hovered ? 14 : 28, ease: 'linear' }}
+            transition={{ repeat: Infinity, duration: hovered ? 12 : 26, ease: 'linear' }}
             style={{ transform: 'rotateX(62deg)' }}
-            className="absolute inset-0 rounded-full border-2 border-dashed border-sec-emerald/35"
-          />
+            className="absolute inset-0 rounded-full border-2 border-dashed border-sec-emerald/40"
+          >
+            <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-sec-emerald shadow-sm" />
+          </motion.div>
+
           <motion.div
             animate={{ rotate: -360 }}
-            transition={{ repeat: Infinity, duration: hovered ? 18 : 34, ease: 'linear' }}
+            transition={{ repeat: Infinity, duration: hovered ? 16 : 32, ease: 'linear' }}
             style={{ transform: 'rotateY(58deg)' }}
-            className="absolute inset-8 rounded-full border border-charcoal/25"
+            className="absolute inset-8 rounded-full border border-charcoal/30"
+          >
+            <span className="absolute -bottom-1.5 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-charcoal" />
+          </motion.div>
+
+          <motion.div
+            animate={{ rotate: 360 }}
+            transition={{ repeat: Infinity, duration: hovered ? 20 : 38, ease: 'linear' }}
+            style={{ transform: 'rotateX(-54deg) rotateY(24deg)' }}
+            className="absolute inset-16 rounded-full border border-dotted border-sec-slate/35"
           />
         </motion.div>
       </div>
 
-      {/* Left Floating 3D Cube */}
+      {/* Left & Right Floating 3D Cubes */}
       <motion.div
         style={{ x: shiftX, y: shiftY }}
-        className="absolute left-[14%] top-[36%] hidden md:block"
+        className="absolute left-[13%] top-[34%] hidden md:block"
       >
         <FloatingCube3D
           hovered={hovered}
-          size={84}
-          tint="bg-pastel-green/55"
+          size={82}
+          tint="bg-pastel-green/60"
           duration={16}
         />
       </motion.div>
 
-      {/* Right Floating 3D Cube */}
       <motion.div
         style={{ x: shiftX, y: shiftY }}
-        className="absolute right-[14%] top-[38%] hidden md:block"
+        className="absolute right-[13%] top-[36%] hidden md:block"
       >
         <FloatingCube3D
           hovered={hovered}
-          size={92}
-          tint="bg-pastel-blue/55"
+          size={90}
+          tint="bg-pastel-blue/60"
           duration={20}
         />
       </motion.div>
+
+      {/* Extra Floating 3D Diamonds */}
+      <motion.div
+        style={{ x: deepShiftX, y: deepShiftY }}
+        className="absolute left-[15%] bottom-[26%] hidden lg:block"
+      >
+        <FloatingDiamond3D hovered={hovered} />
+      </motion.div>
+
+      <motion.div
+        style={{ x: deepShiftX, y: deepShiftY }}
+        className="absolute right-[15%] top-[26%] hidden lg:block"
+      >
+        <FloatingDiamond3D hovered={hovered} />
+      </motion.div>
+
+      {/* Tilted 3D Editorial Glass Mini-Cards */}
+      {GLASS_CARDS.map((card) => (
+        <motion.div
+          key={card.id}
+          style={{
+            x: deepShiftX,
+            y: deepShiftY,
+            rotateX: tiltX,
+            rotateY: tiltY,
+            rotateZ: card.rotate,
+            transformStyle: 'preserve-3d',
+          }}
+          animate={{ scale: hovered ? 1.06 : 0.98 }}
+          transition={{ type: 'spring', stiffness: 180, damping: 20 }}
+          className={`pointer-events-auto absolute hidden rounded-2xl border border-charcoal/20 px-4 py-2.5 shadow-card backdrop-blur-md transition-transform hover:scale-110 lg:block ${card.pos} ${card.tint}`}
+        >
+          <p className="font-serif text-base font-semibold leading-none text-charcoal">
+            {card.title}
+          </p>
+          <p className="mt-1 font-mono text-[9px] uppercase tracking-wider text-charcoal/70">
+            {card.sub}
+          </p>
+        </motion.div>
+      ))}
 
       {/* Hoverable Coordinate Chips */}
       {NODES.map((node) => {
@@ -165,7 +295,7 @@ export function IntroBackground({
             style={{ top: node.top, left: node.left, x: shiftX, y: shiftY }}
             animate={{
               scale: isNodeActive ? 1.14 : hovered ? 1.04 : 1,
-              opacity: hovered ? 1 : 0.85,
+              opacity: hovered ? 1 : 0.88,
             }}
             transition={{ type: 'spring', stiffness: 260, damping: 22 }}
             onMouseEnter={() => setActiveNode(node.id)}
