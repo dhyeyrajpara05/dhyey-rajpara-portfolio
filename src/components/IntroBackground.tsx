@@ -123,6 +123,9 @@ const GLASS_CARDS = [
   },
 ];
 
+/* Interactive green dot field (12 cols x 8 rows = 96 nodes) */
+const DOT_INDICES = Array.from({ length: 96 }, (_, i) => i);
+
 function FloatingCube3D({
   hovered,
   size,
@@ -180,8 +183,8 @@ function FloatingCube3D({
 }
 
 /**
- * Optimized 3D interactive background for the Intro screen with non-overlapping
- * tool badges, tilted 3D glass cards, 3D cubes, and gyroscope rings.
+ * Interactive green dot matrix background that highlights on hover,
+ * paired with floating 3D cubes, mini-cards, and spinning tool icons on hover.
  */
 export function IntroBackground({
   mouseX,
@@ -193,6 +196,7 @@ export function IntroBackground({
   hovered: boolean;
 }) {
   const [activeTool, setActiveTool] = useState<string | null>(null);
+  const [hoveredDot, setHoveredDot] = useState<number | null>(null);
 
   const smoothX = useSpring(mouseX, { stiffness: 150, damping: 24 });
   const smoothY = useSpring(mouseY, { stiffness: 150, damping: 24 });
@@ -206,291 +210,60 @@ export function IntroBackground({
 
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-      {/* Layered Pastel Aura Washes, Architectural Dot Matrix & Topographic Contours */}
-      <div
-        className="absolute inset-0 opacity-45"
-        style={{
-          backgroundImage: 'radial-gradient(rgba(28, 27, 24, 0.16) 1px, transparent 1px)',
-          backgroundSize: '28px 28px',
-        }}
-      />
-      <svg
-        viewBox="0 0 1200 800"
-        fill="none"
-        className="pointer-events-none absolute inset-0 h-full w-full opacity-35"
-        preserveAspectRatio="xMidYMid slice"
-      >
-        {/* Unique Organic Topographic Contour Rings */}
-        <path
-          d="M-80 220 C 180 120, 420 340, 660 220 C 900 100, 1080 260, 1280 160"
-          stroke="rgba(31, 94, 75, 0.25)"
-          strokeWidth="1.2"
-        />
-        <path
-          d="M-80 260 C 200 170, 440 380, 680 260 C 920 140, 1090 300, 1280 210"
-          stroke="rgba(28, 27, 24, 0.14)"
-          strokeWidth="1"
-        />
-        <path
-          d="M-80 580 C 190 490, 420 680, 710 560 C 940 465, 1110 610, 1280 520"
-          stroke="rgba(31, 94, 75, 0.22)"
-          strokeWidth="1.2"
-        />
-        <path
-          d="M-80 620 C 210 540, 440 720, 730 600 C 960 505, 1120 645, 1280 560"
-          stroke="rgba(28, 27, 24, 0.12)"
-          strokeWidth="1"
-        />
-      </svg>
-      <motion.div
-        style={{ x: shiftX, y: shiftY }}
-        className="absolute -left-24 top-12 h-80 w-80 rounded-full bg-pastel-green/55 blur-3xl"
-      />
-      <motion.div
-        style={{ x: deepShiftX, y: deepShiftY }}
-        className="absolute -right-24 bottom-12 h-96 w-96 rounded-full bg-pastel-blue/55 blur-3xl"
-      />
-
-      {/* 3D Left-to-Right Evolving Journey Branch Network */}
-      <div
-        style={{ perspective: 1100 }}
-        className="pointer-events-none absolute inset-0 hidden items-center justify-center md:flex"
-      >
-        <motion.div
-          style={{ rotateX: tiltX, rotateY: tiltY, transformStyle: 'preserve-3d' }}
-          animate={{ scale: hovered ? 1.03 : 1 }}
-          transition={{ type: 'spring', stiffness: 120, damping: 20 }}
-          className="relative h-[640px] w-full"
-        >
-          <svg
-            viewBox="0 0 1400 640"
-            fill="none"
-            className="h-full w-full"
-            preserveAspectRatio="none"
-          >
-            {/* Main Horizontal Spine: Left Edge (0) -> Right Edge (1400) */}
-            <motion.path
-              d="M 0 340 C 260 340, 380 280, 680 320 C 960 356, 1140 295, 1400 315"
-              stroke="rgba(31, 94, 75, 0.35)"
-              strokeWidth="2.8"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 1.5, ease: 'easeOut' }}
-            />
-            <motion.path
-              d="M 0 340 C 260 340, 380 280, 680 320 C 960 356, 1140 295, 1400 315"
-              stroke="#1F5E4B"
-              strokeWidth="2.2"
-              strokeDasharray="8 14"
-              animate={{ strokeDashoffset: [0, -88] }}
-              transition={{ repeat: Infinity, duration: 3, ease: 'linear' }}
-            />
-
-            {/* Evolving Branch 1 (Up-Left): 2023-2026 BCA */}
-            <motion.path
-              d="M 220 330 C 270 250, 310 190, 410 155"
-              stroke="rgba(28, 27, 24, 0.32)"
-              strokeWidth="2"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 1.1, delay: 0.2 }}
-            />
-            <motion.path
-              d="M 220 330 C 270 250, 310 190, 410 155"
-              stroke="#1F5E4B"
-              strokeWidth="1.8"
-              strokeDasharray="5 10"
-              animate={{ strokeDashoffset: [0, -60] }}
-              transition={{ repeat: Infinity, duration: 2.5, ease: 'linear' }}
-            />
-
-            {/* Evolving Branch 2 (Down-Left): SIT753 DevSecOps (HD) */}
-            <motion.path
-              d="M 380 308 C 430 400, 470 465, 560 495"
-              stroke="rgba(28, 27, 24, 0.32)"
-              strokeWidth="2"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 1.1, delay: 0.35 }}
-            />
-            <motion.path
-              d="M 380 308 C 430 400, 470 465, 560 495"
-              stroke="#2E4359"
-              strokeWidth="1.8"
-              strokeDasharray="5 10"
-              animate={{ strokeDashoffset: [0, -60] }}
-              transition={{ repeat: Infinity, duration: 2.7, ease: 'linear' }}
-            />
-
-            {/* Evolving Branch 3 (Up-Center-Right): Deakin M.CyberSec */}
-            <motion.path
-              d="M 740 326 C 800 235, 845 170, 945 140"
-              stroke="rgba(28, 27, 24, 0.32)"
-              strokeWidth="2"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 1.1, delay: 0.5 }}
-            />
-            <motion.path
-              d="M 740 326 C 800 235, 845 170, 945 140"
-              stroke="#1F5E4B"
-              strokeWidth="1.8"
-              strokeDasharray="5 10"
-              animate={{ strokeDashoffset: [0, -60] }}
-              transition={{ repeat: Infinity, duration: 2.4, ease: 'linear' }}
-            />
-
-            {/* Evolving Sub-Branch 3b (Forking off Branch 3): PT-GUI Co-Lead */}
-            <motion.path
-              d="M 835 190 C 895 190, 940 225, 1020 225"
-              stroke="#1F5E4B"
-              strokeWidth="1.5"
-              strokeDasharray="4 9"
-              animate={{ strokeDashoffset: [0, -52] }}
-              transition={{ repeat: Infinity, duration: 2.2, ease: 'linear' }}
-            />
-
-            {/* Evolving Branch 4 (Down-Right): EcoCypher & CTF-CORE */}
-            <motion.path
-              d="M 960 332 C 1020 420, 1065 480, 1170 505"
-              stroke="rgba(28, 27, 24, 0.32)"
-              strokeWidth="2"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 1.1, delay: 0.65 }}
-            />
-            <motion.path
-              d="M 960 332 C 1020 420, 1065 480, 1170 505"
-              stroke="#1F5E4B"
-              strokeWidth="1.8"
-              strokeDasharray="5 10"
-              animate={{ strokeDashoffset: [0, -60] }}
-              transition={{ repeat: Infinity, duration: 2.6, ease: 'linear' }}
-            />
-
-            {/* Branch Origin & Milestone Nodes */}
-            {[
-              [220, 330],
-              [410, 155],
-              [380, 308],
-              [560, 495],
-              [740, 326],
-              [945, 140],
-              [1020, 225],
-              [960, 332],
-              [1170, 505],
-            ].map(([cx, cy], i) => (
-              <g key={i}>
-                <circle cx={cx} cy={cy} r="6.5" fill="#F7F5F0" stroke="#1F5E4B" strokeWidth="2" />
-                <circle cx={cx} cy={cy} r="2.8" fill="#1F5E4B" />
-              </g>
-            ))}
-          </svg>
-
-          {/* Journey Milestone Labels on Branches */}
-          <span className="absolute left-[25%] top-[19%] rounded-full border border-charcoal/20 bg-ivory/90 px-2.5 py-0.5 font-mono text-[9px] font-medium text-charcoal shadow-sm">
-            2023 · BCA
-          </span>
-          <span className="absolute left-[36%] bottom-[17%] rounded-full border border-charcoal/20 bg-ivory/90 px-2.5 py-0.5 font-mono text-[9px] font-medium text-charcoal shadow-sm">
-            SIT753 · DevSecOps
-          </span>
-          <span className="absolute right-[26%] top-[17%] rounded-full border border-sec-emerald/35 bg-pastel-green/90 px-2.5 py-0.5 font-mono text-[9px] font-semibold text-sec-emerald shadow-sm">
-            Jul 2026 · M.CyberSec
-          </span>
-          <span className="absolute right-[19%] top-[32%] rounded-full border border-charcoal/20 bg-pastel-blue/90 px-2.5 py-0.5 font-mono text-[9px] font-medium text-charcoal shadow-sm">
-            PT-GUI Co-Lead
-          </span>
-          <span className="absolute right-[11%] bottom-[16%] rounded-full border border-sec-emerald/35 bg-pastel-beige/95 px-2.5 py-0.5 font-mono text-[9px] font-semibold text-sec-emerald shadow-sm">
-            EcoCypher &amp; CTF-CORE
-          </span>
-        </motion.div>
-      </div>
-
-      {/* Top 3D Perspective Ceiling Grid */}
-      <div style={{ perspective: 900 }} className="absolute -top-32 left-[-15%] right-[-15%] h-[340px]">
-        <motion.div
-          style={{
-            rotateX: -68,
-            y: deepShiftY,
-            backgroundImage:
-              'linear-gradient(to right, rgba(28, 27, 24, 0.1) 1px, transparent 1px), linear-gradient(to bottom, rgba(28, 27, 24, 0.1) 1px, transparent 1px)',
-            backgroundSize: '52px 52px',
-            maskImage: 'radial-gradient(ellipse at center, black 25%, transparent 78%)',
-            WebkitMaskImage: 'radial-gradient(ellipse at center, black 25%, transparent 78%)',
-          }}
-          animate={{ opacity: hovered ? 0.85 : 0.5 }}
-          transition={{ duration: 0.35 }}
-          className="h-full w-full"
-        />
-      </div>
-
-      {/* Bottom 3D Perspective Floor Grid */}
-      <div style={{ perspective: 900 }} className="absolute -bottom-36 left-[-15%] right-[-15%] h-[400px]">
-        <motion.div
-          style={{
-            rotateX: 68,
-            y: shiftY,
-            backgroundImage:
-              'linear-gradient(to right, rgba(28, 27, 24, 0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(28, 27, 24, 0.16) 1px, transparent 1px)',
-            backgroundSize: '52px 52px',
-            maskImage: 'radial-gradient(ellipse at center, black 30%, transparent 78%)',
-            WebkitMaskImage: 'radial-gradient(ellipse at center, black 30%, transparent 78%)',
-          }}
-          animate={{ opacity: hovered ? 0.95 : 0.65 }}
-          transition={{ duration: 0.35 }}
-          className="h-full w-full"
-        />
-      </div>
-
-      {/* Centered 3D Gyroscope Rings */}
-      <div
-        style={{ perspective: 1100 }}
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
-      >
-        <motion.div
-          style={{ rotateX: tiltX, rotateY: tiltY, transformStyle: 'preserve-3d' }}
-          animate={{ scale: hovered ? 1.07 : 1 }}
-          transition={{ type: 'spring', stiffness: 140, damping: 20 }}
-          className="relative flex h-[320px] w-[320px] items-center justify-center sm:h-[460px] sm:w-[460px]"
-        >
-          <motion.div
-            style={{ rotateX: 62 }}
-            animate={{ rotate: 360 }}
-            transition={{ repeat: Infinity, duration: hovered ? 14 : 26, ease: 'linear' }}
-            className="absolute inset-0 rounded-full border-2 border-dashed border-sec-emerald/40"
-          >
-            <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-sec-emerald shadow-sm" />
-          </motion.div>
-
-          <motion.div
-            style={{ rotateY: 58 }}
-            animate={{ rotate: -360 }}
-            transition={{ repeat: Infinity, duration: hovered ? 18 : 32, ease: 'linear' }}
-            className="absolute inset-8 rounded-full border-2 border-charcoal/25"
-          >
-            <span className="absolute -bottom-1.5 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-charcoal" />
-          </motion.div>
-        </motion.div>
+      {/* Interactive Green Dots Background Grid */}
+      <div className="pointer-events-auto absolute inset-x-4 top-20 bottom-10 z-0 grid grid-cols-8 grid-rows-[repeat(12,minmax(0,1fr))] place-items-center sm:grid-cols-12 sm:grid-rows-[repeat(8,minmax(0,1fr))]">
+        {DOT_INDICES.map((idx) => {
+          const isLit = hoveredDot === idx;
+          const isNeighbor =
+            hoveredDot !== null &&
+            (Math.abs(hoveredDot - idx) === 1 || Math.abs(hoveredDot - idx) === 12);
+          return (
+            <div
+              key={idx}
+              onMouseEnter={() => setHoveredDot(idx)}
+              onMouseLeave={() => setHoveredDot((prev) => (prev === idx ? null : prev))}
+              className="grid h-full w-full place-items-center"
+            >
+              <motion.span
+                animate={{
+                  scale: isLit ? 2.6 : isNeighbor ? 1.7 : 1,
+                  backgroundColor: isLit
+                    ? '#10B981'
+                    : isNeighbor
+                      ? 'rgba(16, 185, 129, 0.6)'
+                      : 'rgba(31, 94, 75, 0.22)',
+                  boxShadow: isLit
+                    ? '0 0 18px 4px rgba(16, 185, 129, 0.55)'
+                    : isNeighbor
+                      ? '0 0 10px 2px rgba(16, 185, 129, 0.25)'
+                      : '0 0 0 0 rgba(0, 0, 0, 0)',
+                }}
+                transition={{ type: 'spring', stiffness: 380, damping: 22 }}
+                className="block h-2 w-2 rounded-full"
+              />
+            </div>
+          );
+        })}
       </div>
 
       {/* Left & Right Floating 3D Cubes */}
       <motion.div
         style={{ x: shiftX, y: shiftY }}
-        className="absolute left-[14%] top-[44%] hidden md:block"
+        className="pointer-events-none absolute left-[14%] top-[44%] z-[5] hidden md:block"
       >
         <FloatingCube3D hovered={hovered} size={74} tint="bg-pastel-green/70" duration={18} />
       </motion.div>
 
       <motion.div
         style={{ x: shiftX, y: shiftY }}
-        className="absolute right-[14%] top-[44%] hidden md:block"
+        className="pointer-events-none absolute right-[14%] top-[44%] z-[5] hidden md:block"
       >
         <FloatingCube3D hovered={hovered} size={78} tint="bg-pastel-blue/70" duration={22} />
       </motion.div>
 
       {/* Tilted 3D Glass Mini-Cards */}
       {GLASS_CARDS.map((card) => (
-        <div key={card.id} style={{ perspective: 800 }} className={`absolute hidden lg:block ${card.pos}`}>
+        <div key={card.id} style={{ perspective: 800 }} className={`absolute z-[6] hidden lg:block ${card.pos}`}>
           <motion.div
             style={{
               x: deepShiftX,
@@ -513,7 +286,7 @@ export function IntroBackground({
         </div>
       ))}
 
-      {/* Cyber & Dev Tool Logo Badges (outer perimeter, zero overlap) */}
+      {/* Cyber & Dev Tool Logo Badges — Icons Spin on Hover */}
       {TOOL_LOGOS.map((tool) => {
         const isActive = activeTool === tool.id;
         return (
@@ -527,13 +300,13 @@ export function IntroBackground({
             transition={{ type: 'spring', stiffness: 260, damping: 22 }}
             onMouseEnter={() => setActiveTool(tool.id)}
             onMouseLeave={() => setActiveTool(null)}
-            className={`pointer-events-auto hidden items-center gap-2 rounded-full border border-charcoal/25 px-3.5 py-1.5 font-mono text-[11px] font-medium text-charcoal shadow-card backdrop-blur-sm transition-colors hover:border-sec-emerald hover:text-sec-emerald md:absolute md:inline-flex ${tool.pos} ${tool.bg}`}
+            className={`pointer-events-auto z-[7] hidden items-center gap-2 rounded-full border border-charcoal/25 px-3.5 py-1.5 font-mono text-[11px] font-medium text-charcoal shadow-card backdrop-blur-sm transition-colors hover:border-sec-emerald hover:text-sec-emerald md:absolute md:inline-flex ${tool.pos} ${tool.bg}`}
           >
             <motion.span
               animate={{ rotate: isActive ? 360 : 0 }}
               transition={
                 isActive
-                  ? { repeat: Infinity, duration: 0.85, ease: 'linear' }
+                  ? { repeat: Infinity, duration: 0.9, ease: 'linear' }
                   : { duration: 0.25 }
               }
               className="inline-flex items-center justify-center"
