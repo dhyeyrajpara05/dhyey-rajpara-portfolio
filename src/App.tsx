@@ -133,11 +133,7 @@ export default function App() {
         <section
           id="intro"
           onMouseEnter={() => introPointer.setHovered(true)}
-          onMouseLeave={() => {
-            introPointer.setHovered(false);
-            introPointer.mouseX.set(0);
-            introPointer.mouseY.set(0);
-          }}
+          onMouseLeave={introPointer.resetPointer}
           onMouseMove={introPointer.onMouseMove}
           className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-5 pt-16 text-center"
         >
@@ -145,6 +141,7 @@ export default function App() {
             mouseX={introPointer.mouseX}
             mouseY={introPointer.mouseY}
             hovered={introPointer.hovered}
+            pointerPx={introPointer.pointerPx}
           />
           <motion.div
             initial={{ opacity: 0, y: 18 }}
