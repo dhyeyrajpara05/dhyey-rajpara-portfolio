@@ -206,7 +206,7 @@ export function IntroBackground({
 
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-      {/* Layered Pastel Aura Washes & Architectural Dot Matrix */}
+      {/* Layered Pastel Aura Washes, Architectural Dot Matrix & Topographic Contours */}
       <div
         className="absolute inset-0 opacity-45"
         style={{
@@ -214,6 +214,34 @@ export function IntroBackground({
           backgroundSize: '28px 28px',
         }}
       />
+      <svg
+        viewBox="0 0 1200 800"
+        fill="none"
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-35"
+        preserveAspectRatio="xMidYMid slice"
+      >
+        {/* Unique Organic Topographic Contour Rings */}
+        <path
+          d="M-80 220 C 180 120, 420 340, 660 220 C 900 100, 1080 260, 1280 160"
+          stroke="rgba(31, 94, 75, 0.25)"
+          strokeWidth="1.2"
+        />
+        <path
+          d="M-80 260 C 200 170, 440 380, 680 260 C 920 140, 1090 300, 1280 210"
+          stroke="rgba(28, 27, 24, 0.14)"
+          strokeWidth="1"
+        />
+        <path
+          d="M-80 580 C 190 490, 420 680, 710 560 C 940 465, 1110 610, 1280 520"
+          stroke="rgba(31, 94, 75, 0.22)"
+          strokeWidth="1.2"
+        />
+        <path
+          d="M-80 620 C 210 540, 440 720, 730 600 C 960 505, 1120 645, 1280 560"
+          stroke="rgba(28, 27, 24, 0.12)"
+          strokeWidth="1"
+        />
+      </svg>
       <motion.div
         style={{ x: shiftX, y: shiftY }}
         className="absolute -left-24 top-12 h-80 w-80 rounded-full bg-pastel-green/55 blur-3xl"
@@ -223,7 +251,7 @@ export function IntroBackground({
         className="absolute -right-24 bottom-12 h-96 w-96 rounded-full bg-pastel-blue/55 blur-3xl"
       />
 
-      {/* 3D Animated Journey Branch Tree */}
+      {/* 3D Left-to-Right Evolving Journey Branch Network */}
       <div
         style={{ perspective: 1100 }}
         className="pointer-events-none absolute inset-0 hidden items-center justify-center md:flex"
@@ -232,119 +260,149 @@ export function IntroBackground({
           style={{ rotateX: tiltX, rotateY: tiltY, transformStyle: 'preserve-3d' }}
           animate={{ scale: hovered ? 1.03 : 1 }}
           transition={{ type: 'spring', stiffness: 120, damping: 20 }}
-          className="relative h-[620px] w-full max-w-6xl"
+          className="relative h-[640px] w-full"
         >
           <svg
-            viewBox="0 0 1200 620"
+            viewBox="0 0 1400 640"
             fill="none"
             className="h-full w-full"
-            preserveAspectRatio="xMidYMid meet"
+            preserveAspectRatio="none"
           >
-            {/* Central 3D Journey Trunk */}
+            {/* Main Horizontal Spine: Left Edge (0) -> Right Edge (1400) */}
             <motion.path
-              d="M 600 580 C 600 440, 600 220, 600 48"
+              d="M 0 340 C 260 340, 380 280, 680 320 C 960 356, 1140 295, 1400 315"
               stroke="rgba(31, 94, 75, 0.35)"
-              strokeWidth="2.5"
+              strokeWidth="2.8"
               initial={{ pathLength: 0 }}
               animate={{ pathLength: 1 }}
-              transition={{ duration: 1.4, ease: 'easeOut' }}
+              transition={{ duration: 1.5, ease: 'easeOut' }}
             />
             <motion.path
-              d="M 600 580 C 600 440, 600 220, 600 48"
+              d="M 0 340 C 260 340, 380 280, 680 320 C 960 356, 1140 295, 1400 315"
               stroke="#1F5E4B"
-              strokeWidth="2"
-              strokeDasharray="6 14"
-              animate={{ strokeDashoffset: [0, -80] }}
-              transition={{ repeat: Infinity, duration: 3.2, ease: 'linear' }}
+              strokeWidth="2.2"
+              strokeDasharray="8 14"
+              animate={{ strokeDashoffset: [0, -88] }}
+              transition={{ repeat: Infinity, duration: 3, ease: 'linear' }}
             />
 
-            {/* Branch 1: 2023-2026 BCA (Bottom Left) */}
+            {/* Evolving Branch 1 (Up-Left): 2023-2026 BCA */}
             <motion.path
-              d="M 600 470 C 490 470, 420 420, 290 420"
-              stroke="rgba(28, 27, 24, 0.3)"
+              d="M 220 330 C 270 250, 310 190, 410 155"
+              stroke="rgba(28, 27, 24, 0.32)"
               strokeWidth="2"
               initial={{ pathLength: 0 }}
               animate={{ pathLength: 1 }}
-              transition={{ duration: 1.1, delay: 0.25 }}
+              transition={{ duration: 1.1, delay: 0.2 }}
             />
             <motion.path
-              d="M 600 470 C 490 470, 420 420, 290 420"
+              d="M 220 330 C 270 250, 310 190, 410 155"
               stroke="#1F5E4B"
-              strokeWidth="1.75"
-              strokeDasharray="5 12"
-              animate={{ strokeDashoffset: [0, -68] }}
-              transition={{ repeat: Infinity, duration: 2.8, ease: 'linear' }}
+              strokeWidth="1.8"
+              strokeDasharray="5 10"
+              animate={{ strokeDashoffset: [0, -60] }}
+              transition={{ repeat: Infinity, duration: 2.5, ease: 'linear' }}
             />
 
-            {/* Branch 2: Jul 2026 M.CyberSec (Top Left) */}
+            {/* Evolving Branch 2 (Down-Left): SIT753 DevSecOps (HD) */}
             <motion.path
-              d="M 600 205 C 480 205, 410 155, 290 155"
-              stroke="rgba(28, 27, 24, 0.3)"
+              d="M 380 308 C 430 400, 470 465, 560 495"
+              stroke="rgba(28, 27, 24, 0.32)"
               strokeWidth="2"
               initial={{ pathLength: 0 }}
               animate={{ pathLength: 1 }}
-              transition={{ duration: 1.1, delay: 0.45 }}
+              transition={{ duration: 1.1, delay: 0.35 }}
             />
             <motion.path
-              d="M 600 205 C 480 205, 410 155, 290 155"
-              stroke="#1F5E4B"
-              strokeWidth="1.75"
-              strokeDasharray="5 12"
-              animate={{ strokeDashoffset: [0, -68] }}
-              transition={{ repeat: Infinity, duration: 2.6, ease: 'linear' }}
-            />
-
-            {/* Branch 3: T3 2026 PT-GUI (Top Right) */}
-            <motion.path
-              d="M 600 185 C 720 185, 790 150, 910 150"
-              stroke="rgba(28, 27, 24, 0.3)"
-              strokeWidth="2"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 1.1, delay: 0.6 }}
-            />
-            <motion.path
-              d="M 600 185 C 720 185, 790 150, 910 150"
+              d="M 380 308 C 430 400, 470 465, 560 495"
               stroke="#2E4359"
-              strokeWidth="1.75"
-              strokeDasharray="5 12"
-              animate={{ strokeDashoffset: [0, -68] }}
+              strokeWidth="1.8"
+              strokeDasharray="5 10"
+              animate={{ strokeDashoffset: [0, -60] }}
               transition={{ repeat: Infinity, duration: 2.7, ease: 'linear' }}
             />
 
-            {/* Branch 4: Ongoing EcoCypher & CTF-CORE (Bottom Right) */}
+            {/* Evolving Branch 3 (Up-Center-Right): Deakin M.CyberSec */}
             <motion.path
-              d="M 600 445 C 710 445, 790 420, 910 420"
-              stroke="rgba(28, 27, 24, 0.3)"
+              d="M 740 326 C 800 235, 845 170, 945 140"
+              stroke="rgba(28, 27, 24, 0.32)"
               strokeWidth="2"
               initial={{ pathLength: 0 }}
               animate={{ pathLength: 1 }}
-              transition={{ duration: 1.1, delay: 0.75 }}
+              transition={{ duration: 1.1, delay: 0.5 }}
             />
             <motion.path
-              d="M 600 445 C 710 445, 790 420, 910 420"
+              d="M 740 326 C 800 235, 845 170, 945 140"
               stroke="#1F5E4B"
-              strokeWidth="1.75"
-              strokeDasharray="5 12"
-              animate={{ strokeDashoffset: [0, -68] }}
-              transition={{ repeat: Infinity, duration: 2.9, ease: 'linear' }}
+              strokeWidth="1.8"
+              strokeDasharray="5 10"
+              animate={{ strokeDashoffset: [0, -60] }}
+              transition={{ repeat: Infinity, duration: 2.4, ease: 'linear' }}
             />
 
-            {/* Trunk & Branch Endpoint Nodes */}
+            {/* Evolving Sub-Branch 3b (Forking off Branch 3): PT-GUI Co-Lead */}
+            <motion.path
+              d="M 835 190 C 895 190, 940 225, 1020 225"
+              stroke="#1F5E4B"
+              strokeWidth="1.5"
+              strokeDasharray="4 9"
+              animate={{ strokeDashoffset: [0, -52] }}
+              transition={{ repeat: Infinity, duration: 2.2, ease: 'linear' }}
+            />
+
+            {/* Evolving Branch 4 (Down-Right): EcoCypher & CTF-CORE */}
+            <motion.path
+              d="M 960 332 C 1020 420, 1065 480, 1170 505"
+              stroke="rgba(28, 27, 24, 0.32)"
+              strokeWidth="2"
+              initial={{ pathLength: 0 }}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: 1.1, delay: 0.65 }}
+            />
+            <motion.path
+              d="M 960 332 C 1020 420, 1065 480, 1170 505"
+              stroke="#1F5E4B"
+              strokeWidth="1.8"
+              strokeDasharray="5 10"
+              animate={{ strokeDashoffset: [0, -60] }}
+              transition={{ repeat: Infinity, duration: 2.6, ease: 'linear' }}
+            />
+
+            {/* Branch Origin & Milestone Nodes */}
             {[
-              [600, 48],
-              [600, 580],
-              [290, 420],
-              [290, 155],
-              [910, 150],
-              [910, 420],
+              [220, 330],
+              [410, 155],
+              [380, 308],
+              [560, 495],
+              [740, 326],
+              [945, 140],
+              [1020, 225],
+              [960, 332],
+              [1170, 505],
             ].map(([cx, cy], i) => (
               <g key={i}>
-                <circle cx={cx} cy={cy} r="7" fill="#F7F5F0" stroke="#1F5E4B" strokeWidth="2" />
-                <circle cx={cx} cy={cy} r="3" fill="#1F5E4B" />
+                <circle cx={cx} cy={cy} r="6.5" fill="#F7F5F0" stroke="#1F5E4B" strokeWidth="2" />
+                <circle cx={cx} cy={cy} r="2.8" fill="#1F5E4B" />
               </g>
             ))}
           </svg>
+
+          {/* Journey Milestone Labels on Branches */}
+          <span className="absolute left-[25%] top-[19%] rounded-full border border-charcoal/20 bg-ivory/90 px-2.5 py-0.5 font-mono text-[9px] font-medium text-charcoal shadow-sm">
+            2023 · BCA
+          </span>
+          <span className="absolute left-[36%] bottom-[17%] rounded-full border border-charcoal/20 bg-ivory/90 px-2.5 py-0.5 font-mono text-[9px] font-medium text-charcoal shadow-sm">
+            SIT753 · DevSecOps
+          </span>
+          <span className="absolute right-[26%] top-[17%] rounded-full border border-sec-emerald/35 bg-pastel-green/90 px-2.5 py-0.5 font-mono text-[9px] font-semibold text-sec-emerald shadow-sm">
+            Jul 2026 · M.CyberSec
+          </span>
+          <span className="absolute right-[19%] top-[32%] rounded-full border border-charcoal/20 bg-pastel-blue/90 px-2.5 py-0.5 font-mono text-[9px] font-medium text-charcoal shadow-sm">
+            PT-GUI Co-Lead
+          </span>
+          <span className="absolute right-[11%] bottom-[16%] rounded-full border border-sec-emerald/35 bg-pastel-beige/95 px-2.5 py-0.5 font-mono text-[9px] font-semibold text-sec-emerald shadow-sm">
+            EcoCypher &amp; CTF-CORE
+          </span>
         </motion.div>
       </div>
 
